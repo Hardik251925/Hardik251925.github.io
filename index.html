@@ -1,820 +1,641 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hardik | Unity / Game Developer</title>
-  <meta name="description" content="Portfolio of Hardik — Unity Developer, WebGL Metaverse, Mobile Games." />
-  <style>
-    :root{
-      --bg:#070A12;
-      --card:rgba(12,18,34,0.82);
-      --muted:#9aa4b2;
-      --text:#eaf2ff;
-      --border: rgba(160,210,255,0.14);
-      --accent:#7c5cff;
-      --accent2:#22c55e;
-      --cyan:#27e6ff;
-      --pink:#ff3df2;
-      --shadow: 0 16px 45px rgba(0,0,0,0.45);
-      --radius: 18px;
-      --max: 1100px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardik Dhameliya | Enterprise Mobility Architect × Unity XR Lead</title>
+<meta name="description" content="Hardik Dhameliya leads bank-scale Android MDM deployments and ships Unity VR, WebGL metaverse and mobile game experiences.">
+<meta property="og:title" content="Hardik Dhameliya | One device. Fourteen thousand. Then whole worlds.">
+<meta property="og:description" content="Enterprise Mobility Architect × Unity XR Lead.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<style>
+:root{--bg:#04060a;--glass:rgba(8,11,17,.62);--line:rgba(255,255,255,.09);--text:#eef2f7;--muted:#8d97a8;--ent:#2ee6a6;--xr:#ff6b3d;--acc:var(--ent);
+--display:"Unbounded",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.xr{--acc:var(--xr)}
+a{color:inherit}
+::selection{background:var(--acc);color:#000}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;display:block}
+/* background video stage */
+#bgv{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
+#bgv .layer{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+#bgv .layer.mdm{opacity:1} body.xr #bgv .layer.mdm{opacity:0} body.xr #bgv .layer.gm{opacity:1}
+#bgv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s;filter:saturate(.85) brightness(.42) contrast(1.05)}
+#bgv .layer.ready video{opacity:1}
+#bgv .layer.ready .fb{opacity:0}
+#bgv .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.55),rgba(4,6,10,.25) 40%,rgba(4,6,10,.7)),radial-gradient(ellipse at center,transparent 30%,rgba(4,6,10,.8))}
+#bgv .fb{position:absolute;inset:0;transition:opacity 1.2s}
+.console{font-family:var(--mono);font-size:12px;line-height:1.75;color:rgba(46,230,166,.28);padding:0 4vw;white-space:pre;overflow:hidden;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.console .ok{color:rgba(46,230,166,.55)} .console .wn{color:rgba(255,190,90,.45)}
+.slides img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;opacity:0;filter:brightness(.38) saturate(.9) blur(1px);transition:opacity 1.6s;animation:kb 14s ease-in-out infinite alternate}
+.slides img.on{opacity:1}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.vlabel{position:absolute;right:26px;bottom:70px;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:rgba(255,255,255,.35);text-transform:uppercase}
+body.nogl #gl{display:none}
+body.nogl{background:radial-gradient(circle at 20% 30%,rgba(46,230,166,.15),transparent 40%),radial-gradient(circle at 80% 80%,rgba(255,107,61,.15),transparent 40%),var(--bg) fixed}
+.vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65))}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:g 1s steps(4) infinite}
+@keyframes g{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
+/* boot */
+#boot{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s;cursor:pointer}
+#boot.done{opacity:0;visibility:hidden}
+#boot pre{font-family:var(--mono);font-size:clamp(.7rem,1.6vw,.9rem);color:var(--ent);line-height:1.9;min-width:min(520px,88vw);white-space:pre-wrap}
+#boot pre .w{color:#fff} #boot small{position:absolute;bottom:24px;font-family:var(--mono);font-size:.7rem;color:#555}
 
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      color:var(--text);
-      line-height:1.5;
-      background: radial-gradient(1200px 600px at 10% 0%, rgba(39,230,255,0.18), transparent 60%),
-                  radial-gradient(900px 520px at 90% 10%, rgba(255,61,242,0.12), transparent 60%),
-                  radial-gradient(900px 520px at 60% 90%, rgba(124,92,255,0.12), transparent 60%),
-                  var(--bg);
-      overflow-x:hidden;
-    }
+/* HUD */
+.hud{position:fixed;z-index:20;pointer-events:none;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.hud a,.hud button{pointer-events:auto}
+.hud.tl{top:22px;left:26px;font-family:var(--display);font-size:.95rem;letter-spacing:-.01em;text-transform:none;font-weight:700}
+.hud.tl a{text-decoration:none} .hud.tl span{color:var(--ent)} .hud.tl b{color:var(--xr)}
+.hud.tr{top:22px;right:26px;display:flex;gap:10px}
+.hud.tr a{text-decoration:none;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);color:var(--text);transition:border-color .3s}
+.hud.tr a:hover{border-color:var(--acc)}
+.hud.bl{bottom:22px;left:26px;color:var(--muted)}
+.hud.bl b{color:var(--acc);font-weight:400;transition:color .5s}
+.hud.bl .clock{margin-bottom:6px;color:var(--muted)} .hud.bl .clock span{color:var(--text)}
+.hud.bl .bar{width:180px;height:2px;background:var(--line);margin-top:8px;overflow:hidden}
+.hud.bl .bar i{display:block;height:100%;width:0;background:var(--acc)}
+.rail{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:14px}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:transparent;transition:color .3s}
+.rail a i{width:8px;height:8px;border:1px solid var(--muted);border-radius:2px;transition:all .3s}
+.rail a:hover{color:var(--muted)}
+.rail a.on{color:var(--text)} .rail a.on i{background:var(--acc);border-color:var(--acc);transform:rotate(45deg);box-shadow:0 0 12px var(--acc)}
+#termBtn{position:fixed;bottom:22px;right:26px;z-index:20;font-family:var(--mono);font-size:.75rem;padding:9px 13px;border-radius:8px;border:1px solid var(--line);background:var(--glass);color:var(--acc);cursor:pointer;backdrop-filter:blur(10px)}
 
-    /* Sci-fi overlays */
-    body::before{
-      content:"";
-      position:fixed;
-      inset:0;
-      pointer-events:none;
-      opacity:0.55;
-      background:
-        repeating-linear-gradient(
-          180deg,
-          rgba(255,255,255,0.03) 0px,
-          rgba(255,255,255,0.03) 1px,
-          transparent 2px,
-          transparent 6px
-        );
-      mix-blend-mode: overlay;
-    }
+/* content */
+main{position:relative;z-index:5}
+.sec{min-height:130vh;display:flex;align-items:center;padding:120px 7vw}
+.sec.tall{min-height:170vh}
+.sec.right{justify-content:flex-end}
+.sec.center{justify-content:center;text-align:center}
+.col{width:min(560px,100%)}
+.col.wide{width:min(1120px,100%)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:28px;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--acc)}
+.kicker::before{content:"";width:26px;height:1px;background:currentColor}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(2.8rem,8.6vw,8rem);line-height:.88;letter-spacing:-.05em;text-transform:uppercase}
+h1 .o{-webkit-text-stroke:1.5px var(--text);color:transparent}
+h2{text-shadow:0 4px 30px #000,0 0 3px #000;font-family:var(--display);font-weight:900;font-size:clamp(2rem,5vw,4.2rem);line-height:.95;letter-spacing:-.045em;margin-bottom:20px}
+h2 em{font-style:normal;color:var(--acc)}
+h3{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
+p.lead{font-size:1.08rem;color:#c3cad6;max-width:520px}
+.role{font-family:var(--mono);font-size:clamp(.72rem,1.3vw,.9rem);letter-spacing:.08em;margin:24px 0 18px;text-transform:uppercase}
+.role .e{color:var(--ent)} .role .x{color:var(--xr)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 10px 40px -10px var(--acc)}
+.btn.solid{background:var(--text);color:#000;border-color:var(--text)}
+.scroll-hint{position:absolute;bottom:100px;left:7vw;display:flex;align-items:center;gap:12px}
+.scroll-hint i{width:1px;height:44px;background:linear-gradient(var(--ent),transparent);animation:sh 1.8s infinite}
+@keyframes sh{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin:22px 0}
+.nums div{background:rgba(4,6,10,.85);padding:16px}
+.nums b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(1.4rem,2.6vw,2.2rem);color:var(--acc);letter-spacing:-.04em;line-height:1.1}
+.nums span{font-size:.74rem;color:var(--muted)}
+ul.pts{list-style:none;display:grid;gap:9px;font-size:.93rem;color:#c3cad6}
+ul.pts li{padding-left:20px;position:relative}
+ul.pts li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--acc)}
+.tagrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.tag.a{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+.stack{display:grid;gap:14px}
+.card p{color:#b5bdca;font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-family:var(--mono);font-size:.68rem;padding:5px 9px;border-radius:6px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.links a{font-weight:600;font-size:.87rem;text-decoration:none;color:var(--acc)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.portal-title{font-size:clamp(2.6rem,9vw,8.5rem)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:26px;text-align:left}
+.game{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--glass);backdrop-filter:blur(10px);text-decoration:none;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.game:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--xr)}
+.game .im{aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,rgba(255,107,61,.25),rgba(160,80,255,.15))}
+.game img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.game:hover img{transform:scale(1.08)}
+.game .b{padding:12px 14px}
+.game strong{font-size:.92rem;display:block}
+.game span{font-size:.76rem;color:var(--muted)}
+.game em{display:block;font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--xr);margin-top:6px;text-transform:uppercase}
+.contact h2{font-size:clamp(2.2rem,7vw,6rem)}
+footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-    body::after{
-      content:"";
-      position:fixed;
-      inset:-20% -20%;
-      pointer-events:none;
-      background:
-        linear-gradient(transparent 0 0),
-        radial-gradient(1200px 800px at 20% 20%, rgba(39,230,255,0.08), transparent 60%),
-        radial-gradient(1200px 800px at 80% 30%, rgba(255,61,242,0.06), transparent 62%);
-      filter: blur(0.2px);
-      animation: floatGlow 10s ease-in-out infinite;
-      opacity:0.9;
-    }
+.rv{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter 1s}
+.rv.in{opacity:1;transform:none;filter:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
 
-    @keyframes floatGlow{
-      0%,100%{transform: translate3d(0,0,0) scale(1)}
-      50%{transform: translate3d(1.2%, -0.8%, 0) scale(1.02)}
-    }
+/* cursor */
+@media (pointer:fine){body.cur-on,body.cur-on a,body.cur-on button{cursor:none}}
+.cur{position:fixed;left:0;top:0;z-index:200;pointer-events:none;mix-blend-mode:difference;display:none}
+@media (pointer:fine){.cur{display:block}}
+.cur .ring{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid #fff;border-radius:50%;transition:width .3s,height .3s,margin .3s,background .3s;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:#000}
+.cur .pt{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#fff;border-radius:50%}
+.cur.hov .ring{width:78px;height:78px;margin:-39px 0 0 -39px;background:#fff}
+.cur.down .ring{width:24px;height:24px;margin:-12px 0 0 -12px}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.hint{display:inline-flex;gap:8px;align-items:center;margin-top:22px;color:var(--muted)}
+.hint b{color:var(--ent);font-weight:400}
+#snd{pointer-events:auto;cursor:pointer;background:var(--glass);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 14px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;backdrop-filter:blur(10px)}
+#snd.on{color:var(--acc);border-color:var(--acc)}
+#snd .eq{display:inline-flex;gap:2px;align-items:flex-end;height:10px;margin-right:6px;vertical-align:-1px}
+#snd .eq i{width:2px;background:currentColor;height:3px}
+#snd.on .eq i{animation:eq .9s infinite ease-in-out}#snd.on .eq i:nth-child(2){animation-delay:.2s}#snd.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:10px}}
+.contact{align-items:flex-end!important;padding-bottom:16vh!important}
+.media{margin:-28px -28px 18px;aspect-ratio:16/7;overflow:hidden;border-radius:20px 20px 0 0;position:relative}
+.media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.glass:hover .media img{transform:scale(1.05)}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(8,11,17,.9))}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.strip img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.lab{display:grid;grid-template-columns:1.2fr 1fr;gap:0;padding:0;overflow:hidden}
+.lab img{width:100%;height:100%;object-fit:cover;display:block;min-height:260px}
+.lab .t{padding:28px}
+.mini{display:grid;gap:12px;margin-top:6px}
+.mini div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:.9rem}
+.mini div:last-child{border:0}
+.mini b{font-weight:600}.mini span{color:var(--muted);font-family:var(--mono);font-size:.72rem;white-space:nowrap}
+@media (max-width:860px){.lab{grid-template-columns:1fr}.media{margin:-22px -22px 16px}.strip{grid-template-columns:repeat(2,1fr)}}
+/* terminal */
+#term{position:fixed;z-index:60;right:26px;bottom:70px;width:min(520px,calc(100vw - 32px));height:340px;background:rgba(2,4,7,.92);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(16px);display:none;flex-direction:column;overflow:hidden;font-family:var(--mono);font-size:.8rem;box-shadow:0 30px 80px -20px #000}
+#term.open{display:flex}
+#term header{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.7rem}
+#term header button{background:none;border:0;color:var(--muted);cursor:pointer;font-family:var(--mono)}
+#tout{flex:1;overflow:auto;padding:12px 14px;white-space:pre-wrap;color:#c3cad6;line-height:1.6}
+#tout .c{color:var(--ent)} #tout .x{color:var(--xr)}
+#term form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);color:var(--ent)}
+#term input{flex:1;background:none;border:0;outline:0;color:#fff;font-family:var(--mono);font-size:.8rem}
 
-    a{color:inherit}
-
-    .container{max-width:var(--max); margin:0 auto; padding:0 18px; position:relative}
-
-    /* Nav */
-    .nav{
-      position:sticky; top:0; z-index:10;
-      background: rgba(7,10,18,0.72);
-      backdrop-filter: blur(10px);
-      border-bottom:1px solid rgba(39,230,255,0.14);
-    }
-    .nav-inner{
-      display:flex; align-items:center; justify-content:space-between;
-      padding:14px 0;
-      gap:12px;
-    }
-    .brand{
-      display:flex; align-items:center; gap:10px;
-      text-decoration:none;
-      font-weight:800;
-      letter-spacing:0.6px;
-    }
-    .dot{
-      width:10px; height:10px; border-radius:999px;
-      background: linear-gradient(135deg, var(--cyan), var(--pink));
-      box-shadow: 0 0 0 4px rgba(39,230,255,0.14), 0 0 18px rgba(39,230,255,0.35);
-    }
-
-    .nav-links{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
-    .nav-links a{
-      text-decoration:none;
-      color:var(--muted);
-      font-weight:700;
-      font-size:14px;
-      padding:8px 10px;
-      border-radius:999px;
-    }
-    .nav-links a:hover{color:var(--text); background: rgba(39,230,255,0.08)}
-
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center;
-      gap:10px;
-      padding:12px 14px;
-      border-radius:999px;
-      border:1px solid rgba(160,210,255,0.18);
-      background: rgba(255,255,255,0.05);
-      text-decoration:none;
-      font-weight:800;
-      font-size:14px;
-      cursor:pointer;
-      position:relative;
-      isolation:isolate;
-    }
-
-    .btn::after{
-      content:"";
-      position:absolute;
-      inset:-1px;
-      border-radius:999px;
-      background: linear-gradient(135deg, rgba(39,230,255,0.22), rgba(255,61,242,0.14), rgba(124,92,255,0.18));
-      opacity:0;
-      z-index:-1;
-      transition: opacity 180ms ease;
-    }
-
-    .btn:hover{background: rgba(255,255,255,0.08); border-color: rgba(39,230,255,0.28)}
-    .btn:hover::after{opacity:1}
-
-    .btn.primary{
-      border-color: rgba(39,230,255,0.40);
-      background: linear-gradient(135deg, rgba(39,230,255,0.18), rgba(124,92,255,0.10));
-    }
-
-    .btn.success{
-      border-color: rgba(34,197,94,0.45);
-      background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(34,197,94,0.08));
-    }
-
-    .pill{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:8px 12px;
-      border-radius:999px;
-      border:1px solid rgba(160,210,255,0.16);
-      background: rgba(255,255,255,0.04);
-      color: var(--muted);
-      font-weight:800;
-      font-size:13px;
-    }
-
-    /* Hero */
-    .hero{padding:54px 0 26px; position:relative}
-
-    .hero::before{
-      content:"";
-      position:absolute;
-      inset:-120px -60px auto -60px;
-      height: 420px;
-      background:
-        linear-gradient(90deg, rgba(39,230,255,0.12), rgba(255,61,242,0.08), rgba(124,92,255,0.10)),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 16px),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 16px);
-      border-bottom:1px solid rgba(39,230,255,0.12);
-      transform: perspective(900px) rotateX(58deg);
-      transform-origin: top;
-      opacity:0.28;
-      pointer-events:none;
-    }
-
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap:22px;
-      align-items:stretch;
-      position:relative;
-    }
-
-    .card{
-      border:1px solid rgba(160,210,255,0.14);
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      position:relative;
-      overflow:hidden;
-    }
-
-    .card::before{
-      content:"";
-      position:absolute;
-      inset:-2px;
-      background: radial-gradient(700px 180px at 20% 0%, rgba(39,230,255,0.10), transparent 55%),
-                  radial-gradient(700px 180px at 80% 0%, rgba(255,61,242,0.08), transparent 60%);
-      opacity:0.7;
-      pointer-events:none;
-    }
-
-    .hero-main{padding:24px}
-    .kicker{color:rgba(234,242,255,0.78); font-weight:900; font-size:12px; letter-spacing:1px; text-transform:uppercase}
-
-    h1{margin:10px 0 8px; font-size:40px; line-height:1.1}
-
-    .glow-title{
-      text-shadow: 0 0 18px rgba(39,230,255,0.15), 0 0 34px rgba(255,61,242,0.10);
-    }
-
-    .subtitle{margin:0; color:var(--muted); font-size:16px; max-width:60ch}
-
-    .hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
-
-    .hero-side{padding:18px}
-    .side-row{display:flex; flex-direction:column; gap:12px}
-
-    .side-block{padding:14px; border:1px solid rgba(160,210,255,0.14); border-radius:16px; background: rgba(255,255,255,0.03)}
-    .side-title{font-weight:900; margin:0 0 8px; font-size:14px}
-    .side-text{margin:0; color:var(--muted); font-size:13px}
-
-    .resume-cta{
-      display:flex; flex-direction:column; gap:10px;
-      padding:16px;
-      border-radius: 16px;
-      border:1px solid rgba(39,230,255,0.35);
-      background: linear-gradient(135deg, rgba(39,230,255,0.14), rgba(255,61,242,0.06));
-    }
-    .resume-cta strong{font-size:14px}
-
-    /* Sections */
-    section{padding:28px 0}
-    .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:14px}
-    .section-head h2{margin:0; font-size:20px}
-    .section-head p{margin:0; color:var(--muted); font-size:13px}
-
-    .grid-3{display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px}
-    .grid-2{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px}
-
-    .mini{padding:16px}
-    .mini h3{margin:0 0 6px; font-size:14px}
-    .mini p{margin:0; color:var(--muted); font-size:13px}
-
-    /* Projects */
-    .category{margin:18px 0 10px; display:flex; align-items:center; gap:10px}
-    .category h3{margin:0; font-size:16px}
-    .category span{color:var(--muted); font-size:13px; font-weight:800}
-
-    .projects-grid{display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px}
-
-    .project{display:flex; flex-direction:column}
-
-    .thumb{
-      height: 165px;
-      background: radial-gradient(600px 180px at 10% 10%, rgba(39,230,255,0.18), transparent 55%),
-                  radial-gradient(600px 200px at 90% 10%, rgba(255,61,242,0.12), transparent 55%),
-                  rgba(255,255,255,0.04);
-      border-bottom:1px solid rgba(160,210,255,0.12);
-      position:relative;
-      cursor: zoom-in;
-    }
-    .thumb img{width:100%; height:100%; object-fit:cover; display:block}
-
-    .thumb .fallback{
-      position:absolute;
-      inset:0;
-      display:flex;
-      align-items:flex-end;
-      padding:14px;
-      color: rgba(234,242,255,0.92);
-      font-weight:900;
-      letter-spacing:0.3px;
-      background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.55));
-      pointer-events:none;
-    }
-
-    /* Hide fallback when image is present */
-    .thumb img + .fallback,
-    .thumb img ~ .fallback{
-      display:none;
-    }
-
-    .project-body{padding:14px; display:flex; flex-direction:column; gap:10px; flex:1}
-    .project-title{display:flex; align-items:center; justify-content:space-between; gap:10px}
-    .project-title h4{margin:0; font-size:15px; line-height:1.25}
-
-    .tag{
-      font-size:12px; font-weight:900;
-      color: rgba(234,242,255,0.76);
-      border:1px solid rgba(39,230,255,0.20);
-      padding:4px 10px;
-      border-radius: 999px;
-      background: rgba(39,230,255,0.06);
-      white-space:nowrap;
-    }
-
-    .tag.private{border-color: rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: var(--muted)}
-
-    .desc{margin:0; color:var(--muted); font-size:13px}
-    .meta{display:flex; flex-direction:column; gap:4px; font-size:12.5px; color: rgba(234,242,255,0.86)}
-    .meta span{color: var(--muted)}
-
-    .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:auto}
-
-    .card.project:hover{
-      border-color: rgba(39,230,255,0.20);
-      box-shadow: 0 18px 55px rgba(0,0,0,0.55);
-      transform: translateY(-0.5px);
-      transition: 160ms ease;
-    }
-
-    /* Featured (Top 3) */
-    .card.project.featured{
-      border-color: rgba(39,230,255,0.30);
-      box-shadow: 0 18px 55px rgba(0,0,0,0.55), 0 0 0 1px rgba(39,230,255,0.12), 0 0 18px rgba(39,230,255,0.10);
-    }
-    .card.project.featured::after{
-      content:"Featured";
-      position:absolute;
-      top:12px;
-      left:12px;
-      padding:6px 10px;
-      font-size:12px;
-      font-weight:900;
-      letter-spacing:0.6px;
-      text-transform:uppercase;
-      border-radius:999px;
-      border:1px solid rgba(39,230,255,0.30);
-      background: rgba(7,10,18,0.55);
-      color: rgba(234,242,255,0.92);
-      backdrop-filter: blur(8px);
-      pointer-events:none;
-    }
-
-    /* Modal */
-    .modal{
-      position:fixed;
-      inset:0;
-      display:none;
-      align-items:center;
-      justify-content:center;
-      padding:18px;
-      z-index:999;
-      background: rgba(0,0,0,0.62);
-      backdrop-filter: blur(8px);
-    }
-    .modal.open{display:flex;}
-    .modal-card{
-      width:min(980px, 100%);
-      border-radius: 18px;
-      border:1px solid rgba(160,210,255,0.18);
-      background: rgba(12,18,34,0.92);
-      box-shadow: 0 24px 80px rgba(0,0,0,0.65);
-      overflow:hidden;
-    }
-    .modal-top{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      padding:12px 14px;
-      border-bottom:1px solid rgba(160,210,255,0.14);
-    }
-    .modal-title{font-weight:900; font-size:14px; color: rgba(234,242,255,0.92)}
-    .modal-close{
-      border:1px solid rgba(160,210,255,0.18);
-      background: rgba(255,255,255,0.06);
-      color: rgba(234,242,255,0.92);
-      border-radius: 999px;
-      padding:8px 10px;
-      font-weight:900;
-      cursor:pointer;
-    }
-    .modal-close:hover{background: rgba(255,255,255,0.10)}
-    .modal-img{
-      width:100%;
-      display:block;
-      max-height: 70vh;
-      object-fit: contain;
-      background: rgba(0,0,0,0.35);
-    }
-
-    /* Footer */
-    footer{padding:26px 0 40px; color: var(--muted); font-size:13px}
-    .footer-inner{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
-
-    /* Responsive */
-    @media (max-width: 980px){
-      h1{font-size:34px}
-      .hero-grid{grid-template-columns: 1fr}
-      .projects-grid{grid-template-columns: repeat(2, minmax(0,1fr))}
-      .grid-3{grid-template-columns: repeat(2, minmax(0,1fr))}
-    }
-    @media (max-width: 620px){
-      .nav-inner{padding:12px 0}
-      .nav-links{gap:6px}
-      .nav-links a{padding:8px 8px}
-      .projects-grid{grid-template-columns: 1fr}
-      .grid-3{grid-template-columns: 1fr}
-      .grid-2{grid-template-columns: 1fr}
-      h1{font-size:30px}
-    }
-  </style>
+@media (max-width:860px){
+  .sec,.sec.right{justify-content:center;padding:110px 18px;min-height:115vh}
+  .sec.tall{min-height:140vh}
+  .rail,.hud.bl{display:none}
+  .hud.tr a.hide-m{display:none}
+  .grid2,.nums{grid-template-columns:1fr}
+  .glass{padding:22px;background:rgba(8,11,17,.86)}
+  .vlabel{display:none}
+  .scroll-hint{left:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
 </head>
-
 <body>
-  <!-- NAV -->
-  <div class="nav">
-    <div class="container">
-      <div class="nav-inner">
-        <a class="brand" href="#top" aria-label="Home">
-          <span class="dot" aria-hidden="true"></span>
-          <span>Hardik</span>
-        </a>
 
-        <div class="nav-links" role="navigation" aria-label="Primary">
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-          <a class="btn primary" href="resume.pdf" download>Download Resume</a>
-          <a class="btn" href="cover-letter.pdf" download>Download Cover Letter</a>
-        </div>
+<div id="boot" aria-hidden="true"><pre id="bootTxt"></pre><small>click to skip</small></div>
+<div id="bgv" aria-hidden="true">
+  <div class="layer mdm" id="lMdm">
+    <div class="fb console" id="console"></div>
+    <video muted loop playsinline preload="auto" src="assets/video/mdm.mp4"></video>
+    <div class="shade"></div><span class="vlabel">▶ live · enterprise mobility</span>
+  </div>
+  <div class="layer gm" id="lGame">
+    <div class="fb slides" id="slides"></div>
+    <video muted loop playsinline preload="metadata" src="assets/video/games.mp4"></video>
+    <div class="shade"></div><span class="vlabel">▶ live · xr & games</span>
+  </div>
+</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cur" id="cur"><div class="ring" id="curR"></div><div class="pt"></div></div>
+<div class="vignette"></div><div class="grain"></div>
+
+<div class="hud tl"><a href="#s0">hardik<span>.</span>mdm<b>/</b>xr</a></div>
+<div class="hud tr">
+  <button id="snd" class="hide-m" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span>SOUND</button>
+  <a href="resume.pdf" download="Hardik-Dhameliya-Resume.pdf">⬇ Resume</a>
+  <a class="hide-m" href="#contact">Hire me</a>
+</div>
+<div class="hud bl"><div class="clock">Indore · <span id="clk">--:--</span> IST</div><div>scene <b id="sceneNo">01</b> / 07 · <b id="sceneName">ONE DEVICE</b></div><div class="bar"><i id="bar"></i></div></div>
+<nav class="rail" id="rail" aria-label="Sections"></nav>
+<button id="termBtn" aria-label="Open terminal">&gt;_</button>
+
+<div id="term" role="dialog" aria-label="Terminal">
+  <header><span>hardik@shield:~ — type 'help'</span><button id="tclose">esc ✕</button></header>
+  <div id="tout"></div>
+  <form id="tform"><span>$</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Command"></form>
+</div>
+
+<main>
+
+<!-- 0 · ONE DEVICE -->
+<section class="sec" id="s0" data-s="0" data-name="ONE DEVICE" style="position:relative;min-height:100vh">
+  <div class="col" style="width:min(760px,100%)">
+    <p class="mono rv">Technical Architect · Indore, India</p>
+    <h1 class="rv d1" style="margin-top:18px">Hardik<br><span class="o">Dhameliya</span></h1>
+    <p class="role rv d2"><span class="e">Enterprise Mobility Architect</span> × <span class="x">Unity XR Lead</span></p>
+    <p class="lead rv d3">I've led a 40,000-device Android rollout for a bank, and shipped 12+ games with 500K+ downloads plus a metaverse for a Japan-based platform. That phone is made of 14,000 points. Scroll, and watch it become a fleet.</p>
+    <div class="btns rv d3">
+      <a class="btn solid" href="#contact">Start a conversation</a>
+      <a class="btn" href="resume.pdf" download="Hardik-Dhameliya-Resume.pdf">⬇ Download resume</a>
+      <a class="btn" href="#s4">Skip to XR work</a>
+    </div>
+    <p class="hint mono rv d3">◉ <b>move</b> through the dots · <b>click</b> to send a shockwave</p>
+  </div>
+  <div class="scroll-hint mono"><i></i>scroll to enroll</div>
+</section>
+
+<!-- 1 · FLEET -->
+<section class="sec tall right" id="s1" data-s="1" data-name="THE FLEET">
+  <div class="col">
+    <p class="kicker mono rv">01 · Production · Public-sector bank, India</p>
+    <h2 class="rv scr">One policy.<br><em>14,000+</em> devices.</h2>
+    <div class="glass rv d1">
+      <h3>Bank-scale Android MDM rollout, under regulator constraints</h3>
+      <p class="card" style="color:#b5bdca;font-size:.93rem">The regulator ruled out Google accounts on devices, so the standard Android Enterprise playbook was off the table. I led the architecture and the rollout.</p>
+      <div class="nums"><div><b>40K</b><span>target devices</span></div><div><b>14K+</b><span>enrolled on custom DPC</span></div><div><b>50K</b><span>AMAPI quota secured</span></div></div>
+      <ul class="pts">
+        <li>Custom Device Policy Controller with QR-based Device Owner provisioning, plus AMAPI SDK as a parallel path</li>
+        <li>Traced Play Protect and Play Integrity behaviour across custom-DPC and AMAPI flows to isolate a banking-app failure</li>
+        <li>BYOD track: AMAPI work profile via QR, private apps on managed Google Play, work-profile-only email</li>
+        <li>Technical escalation with Google's Android Enterprise team; client-ready APK integrity reports</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · EVERY PLATFORM -->
+<section class="sec tall" id="s2" data-s="2" data-name="EVERY PLATFORM">
+  <div class="col">
+    <p class="kicker mono rv">02 · Architecture & pre-sales</p>
+    <h2 class="rv scr">Every OS.<br><em>Every screen.</em></h2>
+    <div class="stack">
+      <div class="glass rv d1"><div class="tagrow"><span class="tag a">Architect</span><span class="tag">Android · iOS · Windows · macOS</span></div>
+        <h3>24-scenario MDM compliance matrix</h3><p style="color:#b5bdca;font-size:.92rem">Defined and validated a cross-platform proof of concept so enterprise buyers could compare policy coverage side by side before committing.</p></div>
+      <div class="glass rv d2"><div class="tagrow"><span class="tag a">Consulting</span><span class="tag">65" panels · Android TV</span></div>
+        <h3>MDM for interactive flat panels</h3><p style="color:#b5bdca;font-size:.92rem">Assessed manageability of large-format Android displays, with Google EDLA certification and Play availability as the deciding factors.</p></div>
+      <div class="glass rv d3"><h3 style="font-size:.95rem">Enterprise toolkit</h3>
+        <div class="chips" style="margin-top:6px"><span>Custom DPC</span><span>Android Management API</span><span>Device Owner / Profile Owner</span><span>Managed Google Play</span><span>Work Profile</span><span>Play Integrity</span><span>Kiosk & launchers</span><span>Windows MDM</span><span>iOS / macOS MDM</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · SHIELD -->
+<section class="sec tall right" id="s3" data-s="3" data-name="HARDENED OS">
+  <div class="col">
+    <p class="kicker mono rv">03 · Demo build · Defence client</p>
+    <h2 class="rv scr">I don't just manage Android.<br><em>I rebuild it.</em></h2>
+    <div class="glass rv d1">
+      <h3>ShieldOS: a custom-branded secure Android OS</h3>
+      <p style="color:#b5bdca;font-size:.93rem">Turned a stock Samsung device running LineageOS into a branded, locked-down operating system for a defence-sector product demo.</p>
+      <ul class="pts" style="margin-top:14px">
+        <li>System-level rebranding and a redesigned setup wizard</li>
+        <li>apktool decompile → re-sign → adb system push pipeline, with known-good rollback builds</li>
+        <li>10-page technical handover: flashing, SOPs, APK inventory, recovery steps</li>
+      </ul>
+      <div class="chips"><span>AOSP / LineageOS</span><span>priv-app</span><span>apktool</span><span>APK signing</span><span>adb</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · PORTAL -->
+<section class="sec tall center" id="s4" data-s="4" data-name="THE PORTAL">
+  <div class="col wide">
+    <p class="kicker mono rv" style="color:var(--xr)">04 · Track two</p>
+    <h2 class="portal-title rv scr">Then I switch<br><em style="color:var(--xr)">worlds.</em></h2>
+    <div class="grid2" style="text-align:left;margin-top:40px">
+      <div class="glass rv d1" style="grid-column:1/-1"><div class="media"><img src="assets/projects/xana-xana.jpg" alt="XANA metaverse city" onerror="this.parentNode.remove()"></div><div class="tagrow"><span class="tag a" style="color:var(--xr)">Sr. Unity Developer · Live</span><span class="tag">No Borders · Japan HQ</span></div>
+        <h3>XANA Metaverse: one world, every platform</h3>
+        <p style="color:#b5bdca;font-size:.93rem">24 months building a multi-region metaverse for a Japan-based company: cities, avatars, AI NPCs and Web3, shipped to Android, iOS, desktop, WebGL and Meta Quest. Includes live summit and branded event worlds that run straight in the browser.</p>
+        <div class="nums" style="margin:16px 0 4px"><div><b style="color:var(--xr)">100+</b><span>concurrent players · Photon Fusion</span></div><div><b style="color:var(--xr)">5</b><span>platforms from one codebase</span></div><div><b style="color:var(--xr)">40%</b><span>performance gain via profiling</span></div></div>
+        <div class="links"><a style="color:var(--xr)" href="https://xana.net/x-summit" target="_blank" rel="noopener">X-Summit ↗</a><a style="color:var(--xr)" href="https://xana.net/PMY" target="_blank" rel="noopener">PMY world ↗</a><a style="color:var(--xr)" href="https://play.google.com/store/apps/details?id=com.nbi.xana" target="_blank" rel="noopener">XANA on Play ↗</a></div></div>
+      <div class="glass rv d1"><div class="tagrow"><span class="tag a" style="color:var(--xr)">Lead · Delivered</span><span class="tag">Meta Quest 3S</span></div>
+        <h3>Client VR app for Meta Quest</h3><p style="color:#b5bdca;font-size:.92rem">Built and delivered a standalone VR application; the team's Meta Horizon Store developer account is approved for distribution.</p></div>
+      <div class="glass rv d2"><div class="tagrow"><span class="tag a" style="color:var(--xr)">Lead</span><span class="tag">Wellness VR</span></div>
+        <h3>Meditation VR, 5.7K 360° video</h3><p style="color:#b5bdca;font-size:.92rem">Tuned high-resolution 360° playback in Unity so it stays smooth on standalone Quest hardware.</p></div>
+      <div class="glass rv d2" style="grid-column:1/-1"><div class="tagrow"><span class="tag a" style="color:var(--xr)">Built</span><span class="tag">AI × VR</span></div>
+        <h3>AI video → 360° VR pipeline</h3><p style="color:#b5bdca;font-size:.92rem">Python and FFmpeg tooling that turns AI-generated panoramas into equirectangular VR video: fixes pole pinch and seams, injects spherical metadata for headset playback.</p>
+        <div class="chips"><span>Unity · C#</span><span>Meta Quest / OpenXR</span><span>Photon Fusion</span><span>WebGL</span><span>360° video</span><span>Python</span><span>FFmpeg</span><span>Three.js</span></div></div>
+      <div class="glass lab rv d2" style="grid-column:1/-1">
+        <img src="hero-image.png" alt="VR testing session in the lab" onerror="this.remove()">
+        <div class="t"><div class="tagrow"><span class="tag a" style="color:var(--xr)">VR since 2017</span></div>
+          <h3>Before the metaverse: enterprise VR</h3>
+          <div class="mini">
+            <div><b>UNB Virtual Museum</b><span>HTC Vive · Rift</span></div>
+            <div><b>Multiplayer VR Office · 50 users</b><span>voice · avatars</span></div>
+            <div><b>High-fidelity VR UI at 90 FPS</b><span>Oculus Go</span></div>
+            <div><b>Location-based AR Zombie · 50K downloads</b><span>Mapbox</span></div>
+          </div></div>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- HERO -->
-  <main id="top" class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="card hero-main">
-          <div class="kicker">Unity Developer • WebGL Metaverse • Mobile Games</div>
-          <h1 class="glow-title">Unity Developer building high-performance games and WebGL metaverse experiences.</h1>
-          <p class="subtitle">
-            I work on Unity (C#), WebGL metaverse builds, and mobile games. Below are my featured projects with live links.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn success" href="#projects">View Projects</a>
-            <a class="btn" href="#contact">Contact</a>
-            <a class="btn primary" href="resume.pdf" download>Download Resume</a>
-            <a class="btn" href="cover-letter.pdf" download>Download Cover Letter</a>
-          </div>
-
-          <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
-            <span class="pill">Unity • C#</span>
-            <span class="pill">WebGL</span>
-            <span class="pill">Mobile (Android)</span>
-            <span class="pill">Optimization</span>
-          </div>
-        </div>
-
-        <aside class="card hero-side">
-          <div class="side-row">
-            <div class="resume-cta">
-              <strong>Resume</strong>
-              <a class="btn primary" href="resume.pdf" download>Download Resume</a>
-
-              <strong>Cover Letter</strong>
-              <a class="btn" href="cover-letter.pdf" download>Download Cover Letter</a>
-            </div>
-
-            <div class="side-block">
-              <p class="side-title">What I do</p>
-              <p class="side-text">Gameplay systems, UI, performance, WebGL builds, and end-to-end releases.</p>
-            </div>
-
-            <div class="side-block">
-              <p class="side-title">Availability</p>
-              <p class="side-text">Freelance / Full-time opportunities — open to game & metaverse work.</p>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </main>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2>Projects</h2>
-        </div>
-      </div>
-
-      <!-- Category: Metaverse & WebGL -->
-      <div class="category">
-        <h3>Metaverse & WebGL</h3>
-        <span>Unity WebGL builds</span>
-      </div>
-      <div class="projects-grid">
-        <article class="card project featured">
-          <div class="thumb" data-title="XANA WebGL Metaverse">
-            <img src="assets/projects/xana-xana.jpg" alt="XANA WebGL Metaverse" />
-          </div>
-          <div class="project-body">
-            <div class="project-title">
-              <h4>XANA WebGL Metaverse</h4>
-              <span class="tag">WebGL</span>
-            </div>
-            <p class="desc">Browser-based metaverse experiences built with Unity WebGL for events and branded worlds.</p>
-            <div class="meta">
-              <div><b>Role:</b> Unity Developer</div>
-              <div><b>Tech:</b> Unity, C#, WebGL</div>
-            </div>
-            <div class="actions">
-              <a class="btn primary" href="https://xana.net/x-summit" target="_blank" rel="noopener noreferrer">X-Summit</a>
-              <a class="btn" href="https://xana.net/PMY" target="_blank" rel="noopener noreferrer">PMY</a>
-              <a class="btn" href="https://xana.net/XANA/" target="_blank" rel="noopener noreferrer">XANA</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Category: Mobile Games -->
-      <div class="category">
-        <h3>Mobile Games (Google Play)</h3>
-        <span>Published titles</span>
-      </div>
-      <div class="projects-grid">
-        <article class="card project featured">
-          <div class="thumb" data-title="Little Guardian"><img src="assets/projects/1-little-guardian.jpg" alt="Little Guardian" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>Little Guardian</h4><span class="tag">Android</span></div>
-            <p class="desc">Arcade adventure game with engaging level design and polished mobile gameplay.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, Android</div></div>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.TechyMauGameStudios.LittleGuardian" target="_blank" rel="noopener noreferrer">Google Play</a></div>
-          </div>
-        </article>
-
-        <article class="card project featured">
-          <div class="thumb" data-title="The Howitzer"><img src="assets/projects/2-the-howitzer.jpg" alt="The Howitzer" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>The Howitzer</h4><span class="tag">Physics</span></div>
-            <p class="desc">Sling-shot based action game focused on physics-driven shooting mechanics.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, Physics</div></div>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.slingshotthehowitzer.techymau" target="_blank" rel="noopener noreferrer">Google Play</a></div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="thumb" data-title="Balltube"><img src="assets/projects/3-balltube.jpg" alt="Balltube" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>Balltube</h4><span class="tag private">Private build (NDA)</span></div>
-            <p class="desc">Hyper-casual ball control game with simple mechanics and addictive loops.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, Mobile</div></div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="thumb" data-title="Outlaw Chase: Police Pursuit"><img src="assets/projects/4-outlaw-chase.jpg" alt="Outlaw Chase: Police Pursuit" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>Outlaw Chase: Police Pursuit</h4><span class="tag">Android</span></div>
-            <p class="desc">Fast-paced chase game with casual controls and mobile-friendly performance.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, Optimization</div></div>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=de.ssncomputer.crazychase" target="_blank" rel="noopener noreferrer">Google Play</a></div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="thumb" data-title="Ball Twisting : Tower blasting"><img src="assets/projects/5-ball-twisting.jpg" alt="Ball Twisting : Tower blasting" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>Ball Twisting : Tower blasting</h4><span class="tag">Android</span></div>
-            <p class="desc">Helix-style hyper-casual jumper adapted for mobile platforms.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, Mobile</div></div>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=de.ssncomputer.helixjump" target="_blank" rel="noopener noreferrer">Google Play</a></div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="thumb" data-title="Modern Sky Combat: Fighter Jet"><img src="assets/projects/6-modern-sky-combat.jpg" alt="Modern Sky Combat: Fighter Jet" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>Modern Sky Combat: Fighter Jet</h4><span class="tag">Android</span></div>
-            <p class="desc">Casual mobile title focused on quick sessions and simple controls.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, Mobile</div></div>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=de.ssncomputer.gkyiv" target="_blank" rel="noopener noreferrer">Google Play</a></div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="thumb" data-title="Battle of Fortresses: TD Games"><img src="assets/projects/7-battle-fortresses.jpg" alt="Battle of Fortresses: TD Games" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>Battle of Fortresses: TD Games</h4><span class="tag">Hyper-casual</span></div>
-            <p class="desc">Real-time strategy prototype showcasing systems, AI and unit control.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, AI/Pathfinding</div></div>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.SSNComputer.RTSGame" target="_blank" rel="noopener noreferrer">Google Play</a></div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="thumb" data-title="LudoMania"><img src="assets/projects/8-ludomania.jpg" alt="LudoMania" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>LudoMania</h4><span class="tag private">Private build (NDA)</span></div>
-            <p class="desc">Multiplayer Ludo with social features and real-time gameplay.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, Multiplayer</div></div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="thumb" data-title="Roulette"><img src="assets/projects/9-roulette.jpg" alt="Roulette" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>Roulette</h4><span class="tag private">Private build (NDA)</span></div>
-            <p class="desc">Casino-style roulette experience built for mobile devices.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, UI</div></div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="thumb" data-title="NFTDUEL"><img src="assets/projects/10-nftduel.jpg" alt="NFTDUEL" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>NFTDUEL</h4><span class="tag">Web3</span></div>
-            <p class="desc">NFT-based trading card game with blockchain integration.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, Web3 Integration</div></div>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.noborderz.tcgnftduel" target="_blank" rel="noopener noreferrer">Google Play</a></div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="thumb" data-title="XANA">
-            <img src="assets/projects/xana-xana.jpg" alt="XANA" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>XANA</h4><span class="tag">Metaverse</span></div>
-            <p class="desc">Official XANA Summit application showcasing metaverse event experiences.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, Mobile</div></div>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.nbi.xana" target="_blank" rel="noopener noreferrer">Google Play</a></div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="thumb" data-title="Penpenz"><img src="assets/projects/11-penpenz.jpg" alt="Penpenz" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>Penpenz</h4><span class="tag">Mobile</span></div>
-            <p class="desc">Creative mobile app blending casual gameplay with unique character design.</p>
-            <div class="meta"><div><b>Role:</b> Unity Developer</div><div><b>Tech:</b> Unity, C#, Mobile</div></div>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.wujie.penpenz" target="_blank" rel="noopener noreferrer">Google Play</a></div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Category: Web Games -->
-      <div class="category">
-        <h3>Web Games (Quiz)</h3>
-        <span>Playable links</span>
-      </div>
-      <div class="projects-grid">
-        <article class="card project">
-          <div class="thumb" data-title="Flying Jet Theme Quiz"><img src="assets/projects/12-flying-jet-quiz.jpg" alt="Flying Jet Quiz" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>Flying Jet Theme Quiz</h4><span class="tag">Web</span></div>
-            <p class="desc">Question-based educational game with a flying jet theme for students.</p>
-            <div class="meta"><div><b>Role:</b> Game Developer</div><div><b>Tech:</b> HTML, CSS, JavaScript</div></div>
-            <div class="actions"><a class="btn primary" href="https://www.mmtplonline.com/questions_files/FlyingJetTheme/?user_id=1&game_id=14&class_id=10&type=1" target="_blank" rel="noopener noreferrer">Play Web Game</a></div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="thumb" data-title="Bubble Theme Quiz"><img src="assets/projects/13-bubble-quiz.jpg" alt="Bubble Quiz" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>Bubble Theme Quiz</h4><span class="tag">Web</span></div>
-            <p class="desc">Bubble-themed educational quiz game focused on interactive learning.</p>
-            <div class="meta"><div><b>Role:</b> Game Developer</div><div><b>Tech:</b> HTML, CSS, JavaScript</div></div>
-            <div class="actions"><a class="btn primary" href="https://www.mmtplonline.com/questions_files/BubbleTheme/?user_id=1&game_id=14&class_id=10&type=1" target="_blank" rel="noopener noreferrer">Play Web Game</a></div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Category: VR -->
-      <div class="category">
-        <h3>VR Metaverse</h3>
-        <span>Private / NDA</span>
-      </div>
-      <div class="projects-grid">
-        <article class="card project">
-          <div class="thumb" data-title="XANA VR Metaverse">
-            <img src="assets/projects/xana-xana.jpg" alt="XANA VR Metaverse" /></div>
-          <div class="project-body">
-            <div class="project-title"><h4>XANA VR Metaverse</h4><span class="tag private">Private / NDA</span></div>
-            <p class="desc">Standalone VR metaverse experience for headsets (Oculus/Meta Quest).</p>
-            <div class="meta"><div><b>Role:</b> Unity VR Developer</div><div><b>Tech:</b> Unity, C#, VR</div></div>
-          </div>
-        </article>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2>Skills</h2>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="card mini">
-          <h3>Unity & C#</h3>
-          <p>Gameplay, UI, tools, integrations, builds.</p>
-        </div>
-        <div class="card mini">
-          <h3>WebGL / Metaverse</h3>
-          <p>WebGL builds, performance, deployment support.</p>
-        </div>
-        <div class="card mini">
-          <h3>Mobile</h3>
-          <p>Android builds, optimization, production readiness.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2>Contact</h2>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card mini">
-          <h3>Email</h3>
-          <p><a href="mailto:hardik.dhameliya4@gmail.com">hardik.dhameliya4@gmail.com</a></p>
-        </div>
-        <div class="card mini">
-          <h3>Phone</h3>
-          <p>
-            <a href="tel:+917415421984">+91 74154 21984</a><br>
-            <a href="tel:+917000526524">+91 70005 26524</a>
-          </p>
-        </div>
-        <div class="card mini">
-          <h3>Links</h3>
-          <p>
-            <a href="https://www.linkedin.com/in/hardik-dhameliya-556979a4" target="_blank" rel="noopener noreferrer">LinkedIn</a> •
-            <a href="https://github.com/Hardik251925" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </p>
-        </div>
-      </div>
-
-      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="btn primary" href="resume.pdf" download>Download Resume</a>
-        <a class="btn" href="cover-letter.pdf" download>Download Cover Letter</a>
-        <a class="btn" href="#projects">Back to Projects</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Image Preview Modal -->
-  <div class="modal" id="imgModal" aria-hidden="true" role="dialog" aria-label="Image preview">
-    <div class="modal-card" role="document">
-      <div class="modal-top">
-        <div class="modal-title" id="imgModalTitle">Preview</div>
-        <button class="modal-close" id="imgModalClose" type="button">Close</button>
-      </div>
-      <img class="modal-img" id="imgModalImg" alt="" />
-    </div>
+<!-- 5 · WORLDS SHIPPED -->
+<section class="sec tall center" id="s5" data-s="5" data-name="WORLDS SHIPPED">
+  <div class="col wide">
+    <p class="kicker mono rv" style="color:var(--xr)">05 · Shipped</p>
+    <h2 class="rv scr">500K+ downloads.<br><em style="color:var(--xr)">Real players.</em></h2>
+    <p class="lead rv d1" style="margin:0 auto">12+ published titles: gameplay systems, UI and HUD, Photon multiplayer and optimisation for a stable 60 FPS across Android and iOS.</p>
+    <div class="games rv d2" id="games"></div>
+    <div class="glass rv d2" style="text-align:left;margin-top:16px"><div class="tagrow"><span class="tag a">Full-stack</span><span class="tag">Admin · Web · Android · AI agent</span></div>
+      <h3>Healthcare ordering platforms</h3><p style="color:#b5bdca;font-size:.92rem">Two end-to-end systems: orthopaedic implant ordering for doctors, and a medical store platform for hospitals and consumers. Each ships with an admin panel, web app, Android app and an AI assistant.</p></div>
   </div>
+</section>
 
-  <script>
-    // Safe year (only if footer exists)
-    const yearEl = document.getElementById('year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+<!-- CONTACT -->
+<section class="sec center contact" id="contact" data-s="6" data-name="HIRE HARDIK" style="min-height:140vh">
+  <div class="col wide">
+    <p class="mono rv">Available · full-time roles & client projects · <span style="color:var(--ent)">all 14,000 points, assembled</span></p>
+    <h2 class="rv d1" style="margin-top:20px">Lock down a fleet.<br><span style="-webkit-text-stroke:1.5px var(--text);color:transparent">Build a world.</span></h2>
+    <div class="btns rv d2" style="justify-content:center">
+      <a class="btn solid" href="mailto:hardik.dhameliya4@gmail.com">hardik.dhameliya4@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/hardik-dhameliya-556979a4" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/Hardik251925" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="resume.pdf" download="Hardik-Dhameliya-Resume.pdf">⬇ Download resume</a>
+    </div>
+    <p class="mono rv d3" style="margin-top:34px">psst… press <span style="color:var(--ent)">/</span> to open my terminal</p>
+  </div>
+</section>
+</main>
+<footer class="mono"><span>© 2026 Hardik Dhameliya</span><span>14,000 points · zero templates · hand-written WebGL</span></footer>
 
-    // Modal preview for project thumbnails
-    const modal = document.getElementById('imgModal');
-    const modalImg = document.getElementById('imgModalImg');
-    const modalTitle = document.getElementById('imgModalTitle');
-    const modalClose = document.getElementById('imgModalClose');
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script>
+/* ---------- boot sequence ---------- */
+(()=>{
+  const boot=document.getElementById("boot"),out=document.getElementById("bootTxt");
+  if(sessionStorage.getItem("booted")||matchMedia("(prefers-reduced-motion: reduce)").matches){boot.classList.add("done");return}
+  const L=["SHIELD BOOTLOADER v2.6","verifying signature ............ <span class='w'>OK</span>","provisioning mode ............... DEVICE_OWNER","operator ........................ <span class='w'>HARDIK DHAMELIYA</span>","applying policy: hire_hardik.json  <span class='w'>OK</span>","mounting worlds: metaverse · quest · play_store","","<span class='w'>ENROLLMENT COMPLETE.</span>"];
+  let i=0;const end=()=>{boot.classList.add("done");try{sessionStorage.setItem("booted",1)}catch(e){}};
+  boot.addEventListener("click",end);
+  (function n(){if(i<L.length){out.innerHTML+=L[i++]+"\n";setTimeout(n,i===L.length?450:190)}else setTimeout(end,500)})();
+})();
 
-    function openModal(src, title){
-      modalImg.src = src;
-      modalImg.alt = title || 'Preview';
-      modalTitle.textContent = title || 'Preview';
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
+/* ---------- games ---------- */
+(()=>{
+  const IMG="assets/projects/",PLAY="https://play.google.com/store/apps/details?id=";
+  const G=[["Little Guardian","Arcade adventure","1-little-guardian.jpg","com.TechyMauGameStudios.LittleGuardian"],["The Howitzer","Physics slingshot","2-the-howitzer.jpg","com.slingshotthehowitzer.techymau"],["Outlaw Chase","Police pursuit","4-outlaw-chase.jpg","de.ssncomputer.crazychase"],["Battle of Fortresses","RTS · AI pathfinding","7-battle-fortresses.jpg","com.SSNComputer.RTSGame"],["NFTDUEL","Trading card game","10-nftduel.jpg","com.noborderz.tcgnftduel"],["Modern Sky Combat","Fighter jet arcade","6-modern-sky-combat.jpg","de.ssncomputer.gkyiv"],["Ball Twisting","Helix tower jumper","5-ball-twisting.jpg","de.ssncomputer.helixjump"],["Penpenz","Casual · character design","11-penpenz.jpg","com.wujie.penpenz"],["LudoMania","Real-time multiplayer","8-ludomania.jpg",null],["Roulette","Casino-style mobile","9-roulette.jpg",null],["Balltube","Hyper-casual","3-balltube.jpg",null],["Flying Jet Quiz","HTML5 learning game","12-flying-jet-quiz.jpg","https://www.mmtplonline.com/questions_files/FlyingJetTheme/?user_id=1&game_id=14&class_id=10&type=1"],["Bubble Quiz","HTML5 learning game","13-bubble-quiz.jpg","https://www.mmtplonline.com/questions_files/BubbleTheme/?user_id=1&game_id=14&class_id=10&type=1"]];
+  const box=document.getElementById("games");
+  G.forEach(([t,d,im,id])=>{const href=id?(id.startsWith("http")?id:PLAY+id):null;const el=document.createElement(href?"a":"div");el.className="game";if(href){el.href=href;el.target="_blank";el.rel="noopener"}
+    el.innerHTML=`<div class="im"><img loading="lazy" src="${IMG+im}" alt="${t}" onerror="this.remove()"></div><div class="b"><strong>${t}</strong><span>${d}</span><em>${href?(id.startsWith("http")?"Play in browser ↗":"Google Play ↗"):"Client · NDA"}</em></div>`;box.appendChild(el)});
+})();
 
-    function closeModal(){
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-      modalImg.src = '';
-      document.body.style.overflow = '';
-    }
+/* ---------- reveal + scramble ---------- */
+(()=>{
+  const CH="!<>-_\\/[]{}=+*^?#01";
+  function scramble(el){const html=el.innerHTML;const nodes=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode())nodes.push([w.currentNode,w.currentNode.textContent]);let f=0;const T=28;(function s(){f++;nodes.forEach(([n,orig])=>{n.textContent=orig.split("").map((c,i)=>c===" "||c==="\n"?c:(i/orig.length<f/T?c:CH[Math.random()*CH.length|0])).join("")});if(f<T)requestAnimationFrame(s);else el.innerHTML=html})()}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");if(e.target.classList.contains("scr"))scramble(e.target);io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+})();
 
-    document.querySelectorAll('.thumb img').forEach((img) => {
-      img.addEventListener('click', (e) => {
-        e.preventDefault();
-        const title = img.alt || img.closest('.thumb')?.dataset?.title || 'Preview';
-        openModal(img.src, title);
-      });
-    });
+/* ---------- terminal ---------- */
+(()=>{
+  const T=document.getElementById("term"),O=document.getElementById("tout"),I=document.getElementById("tin");
+  const say=(h)=>{O.innerHTML+=h+"\n";O.scrollTop=O.scrollHeight};
+  const C={
+    help:()=>"commands: <span class='c'>whoami</span> · <span class='c'>fleet</span> · <span class='x'>xr</span> · <span class='x'>games</span> · <span class='c'>stack</span> · <span class='c'>resume</span> · <span class='c'>hire</span> · clear · exit",
+    whoami:()=>"Hardik Dhameliya — Technical Architect, Indore.\nTwo tracks, both led: Enterprise Mobility (Android MDM) and Unity XR.",
+    fleet:()=>{go("s1");return "custom DPC · QR Device Owner · AMAPI · BYOD work profile\n40K target · 14K+ enrolled · 50K AMAPI quota"},
+    xr:()=>{go("s4");return "XANA metaverse (5 platforms, 100+ CCU) · Meta Quest 3S app · UNB Virtual Museum · VR Office · AI→360° pipeline"},
+    games:()=>{go("s5");return "12+ published titles · 500K+ downloads · 100+ CCU multiplayer · stable 60 FPS"},
+    stack:()=>"android · kotlin/java · AMAPI · AOSP/LineageOS · unity · c# · webgl · openxr · python · ffmpeg · three.js",
+    hire:()=>{setTimeout(()=>location.href="mailto:hardik.dhameliya4@gmail.com?subject=Let's%20work%20together",600);return "<span class='c'>opening mail client…</span> good choice."},
+    sudo:()=>"<span class='x'>permission granted.</span> Hardik is already root here. try: hire",
+    resume:()=>{const a=document.createElement("a");a.href="resume.pdf";a.download="Hardik-Dhameliya-Resume.pdf";a.click();return "<span class='c'>downloading resume.pdf…</span>"},
+    ls:()=>"fleet/  shieldos/  xr/  games/  resume.pdf",
+    exit:()=>{close();return ""},clear:()=>{O.innerHTML="";return null}
+  };
+  function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+  function open(){T.classList.add("open");if(!O.innerHTML)say("Welcome to Hardik's shell. Type <span class='c'>help</span>.");setTimeout(()=>I.focus(),30)}
+  function close(){T.classList.remove("open")}
+  document.getElementById("termBtn").onclick=()=>T.classList.contains("open")?close():open();
+  document.getElementById("tclose").onclick=close;
+  addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==I){e.preventDefault();open()}if(e.key==="Escape")close()});
+  document.getElementById("tform").onsubmit=e=>{e.preventDefault();const v=I.value.trim();I.value="";if(!v)return;say("<span class='c'>$</span> "+v.replace(/</g,"&lt;"));const k=v.split(" ")[0].toLowerCase();const r=C[k]?C[k]():"command not found: "+k.replace(/</g,"&lt;")+" — try help";if(r)say(r)};
+})();
 
-    modalClose.addEventListener('click', closeModal);
+/* ---------- background video stage ---------- */
+window.BG=(()=>{
+  const L={mdm:document.getElementById("lMdm"),gm:document.getElementById("lGame")};
+  Object.values(L).forEach(l=>{const v=l.querySelector("video");
+    v.addEventListener("canplay",()=>{l.classList.add("ready")});
+    v.addEventListener("error",()=>l.classList.remove("ready"))});
+  // fallback 1: live MDM enrollment console
+  const con=document.getElementById("console"),acts=["ENROLL","POLICY_SYNC","COMPLIANCE","APP_INSTALL","KIOSK_LOCK","WORK_PROFILE","CERT_PUSH","OS_UPDATE"];
+  const rowsMax=Math.ceil(innerHeight/21)+2,rows=[];
+  const hex=()=>Math.random().toString(16).slice(2,8).toUpperCase();
+  function line(){const d=new Date(),t=d.toTimeString().slice(0,8),a=acts[Math.random()*acts.length|0],r=Math.random();
+    const st=r<.86?"<span class='ok'>COMPLIANT</span>":r<.97?"<span class='wn'>PENDING  </span>":"<span class='wn'>RETRY    </span>";
+    return `[${t}]  ${a.padEnd(13)} device=SM-${hex()}  dpc=v1.1.21  policy=fleet_std   ${st}  ${"·".repeat(Math.random()*30|0)}`}
+  for(let i=0;i<rowsMax;i++)rows.push(line());
+  function tick(){if(document.body.classList.contains("xr")||document.hidden)return;rows.shift();rows.push(line());con.innerHTML="\n"+rows.join("\n")}
+  tick();setInterval(tick,260);
+  // fallback 2: game screenshot slideshow
+  const IMG="assets/projects/",pics=["1-little-guardian.jpg","2-the-howitzer.jpg","4-outlaw-chase.jpg","7-battle-fortresses.jpg","10-nftduel.jpg","6-modern-sky-combat.jpg","xana-xana.jpg","11-penpenz.jpg"];
+  const sl=document.getElementById("slides");const els=pics.map(p=>{const i=new Image();i.alt="";i.loading="lazy";i.src=IMG+p;i.onerror=()=>i.remove();sl.appendChild(i);return i});
+  let k=0;els[0].classList.add("on");setInterval(()=>{if(!document.body.classList.contains("xr"))return;const live=els.filter(e=>e.isConnected);if(!live.length)return;live.forEach(e=>e.classList.remove("on"));k=(k+1)%live.length;live[k].classList.add("on")},4200);
+  let cur=null;
+  return{set(xr){const want=xr?"gm":"mdm";if(want===cur)return;cur=want;
+    Object.entries(L).forEach(([n,l])=>{const v=l.querySelector("video");if(n===want){const p=v.play();p&&p.catch(()=>{})}else v.pause()})}};
+})();
+BG.set(false);
 
-    // Click outside to close
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
+/* ---------- rail ---------- */
+const SECS=[...document.querySelectorAll("section[data-s]")];
+(()=>{const r=document.getElementById("rail");SECS.forEach(s=>{const a=document.createElement("a");a.href="#"+s.id;a.innerHTML=s.dataset.name+"<i></i>";r.appendChild(a)})})();
+</script>
 
-    // ESC to close
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-    });
-  </script>
+<script>
+/* clock */
+(()=>{const c=document.getElementById("clk");const f=()=>{try{c.textContent=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true})}catch(e){}};f();setInterval(f,15000)})();
+/* cursor, magnetic, tilt */
+(()=>{
+  if(!matchMedia("(pointer:fine)").matches)return;
+  document.body.classList.add("cur-on");
+  const cur=document.getElementById("cur"),ring=document.getElementById("curR");let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+  addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY});
+  addEventListener("pointerdown",()=>cur.classList.add("down"));addEventListener("pointerup",()=>cur.classList.remove("down"));
+  (function l(){cx+=(x-cx)*.22;cy+=(y-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(l)})();
+  document.addEventListener("pointerover",e=>{const a=e.target.closest("a,button,.game");if(a){cur.classList.add("hov");ring.textContent=a.classList.contains("game")?"PLAY":a.hasAttribute("download")?"GET":"OPEN"}});
+  document.addEventListener("pointerout",e=>{if(e.target.closest("a,button,.game")){cur.classList.remove("hov");ring.textContent=""}});
+  document.querySelectorAll(".btn,.hud.tr a,#snd").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.28}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener("pointerleave",()=>b.style.transform="")});
+  const tilt=el=>{el.classList.add("tilt");el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${px*7}deg) rotateX(${-py*7}deg) translateY(-4px)`});el.addEventListener("pointerleave",()=>el.style.transform="")};
+  setTimeout(()=>document.querySelectorAll(".glass,.game").forEach(tilt),300);
+})();
+/* sound design (off by default) */
+window.SND=(()=>{
+  let ctx,master,on=false;const btn=document.getElementById("snd");
+  function init(){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+    const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=420;lp.connect(master);
+    [55,82.4,110.2].forEach((f,i)=>{const o=ctx.createOscillator();o.type=i==2?"triangle":"sine";o.frequency.value=f;o.detune.value=(i-1)*6;const g=ctx.createGain();g.gain.value=i==2?.05:.12;o.connect(g).connect(lp);o.start()});
+    const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.07;lg.gain.value=260;lfo.connect(lg).connect(lp.frequency);lfo.start()}
+  function ping(freq,dur=1.2,vol=.18){if(!on)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(freq,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*.5,ctx.currentTime+dur);g.gain.setValueAtTime(vol,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+dur);o.connect(g).connect(master);o.start();o.stop(ctx.currentTime+dur)}
+  if(btn)btn.onclick=()=>{if(!ctx)init();on=!on;ctx.resume();master.gain.linearRampToValueAtTime(on?.5:0,ctx.currentTime+.6);btn.classList.toggle("on",on);btn.setAttribute("aria-pressed",on);if(on)ping(660,.8)};
+  return{scene:i=>ping([330,392,440,523,587,659,784][i]||440,1.6,.12),boom:()=>ping(140,.9,.3)};
+})();
+</script>
+<script type="module">
+import * as THREE from "three";
+
+const ALL=[...document.querySelectorAll("[data-s]")];
+const NAMES=["ONE DEVICE","THE FLEET","EVERY PLATFORM","HARDENED OS","THE PORTAL","WORLDS SHIPPED","HIRE HARDIK"];let lastScene=0;
+const rail=[...document.querySelectorAll("#rail a")];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile=innerWidth<860;
+
+function sceneTarget(){
+  const y=scrollY+innerHeight*.5;let t=0;
+  for(let i=0;i<ALL.length;i++){const s=ALL[i],top=s.offsetTop,h=s.offsetHeight;
+    if(y>=top&&y<top+h){const a=+s.dataset.s,b=ALL[i+1]?+ALL[i+1].dataset.s:a;const f=(y-top)/h;t=a+(b-a)*Math.max(0,(f-.5)/.5);break}
+    if(y>=top+h)t=+s.dataset.s}
+  return t;
+}
+function hud(t){
+  const i=Math.min(6,Math.round(t));if(i!==lastScene){lastScene=i;window.SND&&SND.scene(i)}
+  document.getElementById("sceneNo").textContent="0"+(i+1);
+  document.getElementById("sceneName").textContent=NAMES[i];
+  document.getElementById("bar").style.width=(t/6*100)+"%";
+  document.body.classList.toggle("xr",t>3.5);window.BG&&BG.set(t>3.5);
+  rail.forEach((a,k)=>a.classList.toggle("on",k===i));
+}
+
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:document.getElementById("gl"),antialias:false,alpha:true,premultipliedAlpha:false,powerPreference:"high-performance"})}
+catch(e){document.body.classList.add("nogl");addEventListener("scroll",()=>hud(sceneTarget()));hud(0);throw e}
+
+const N=mobile?7000:14000;
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(0x000000,0);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(45,1,.1,100);
+cam.position.set(0,0,mobile?14:10);
+
+/* ---- shape generators ---- */
+const R=Math.random,TAU=Math.PI*2;
+function phone(){const a=new Float32Array(N*3),W=2.3,H=4.6,rr=.38;
+  for(let i=0;i<N;i++){let x,y,z=(R()-.5)*.08;const u=R();
+    if(u<.32){// rounded outline
+      const per=2*(W-2*rr)+2*(H-2*rr)+TAU*rr;let d=R()*per;const sx=W-2*rr,sy=H-2*rr;
+      if(d<sx){x=-sx/2+d;y=H/2}else if((d-=sx)<sy){x=W/2;y=sy/2-d}else if((d-=sy)<sx){x=sx/2-d;y=-H/2}else if((d-=sx)<sy){x=-W/2;y=-sy/2+d}
+      else{d-=sy;const ang=d/rr,q=Math.floor(ang/(Math.PI/2));const cx=[sx/2,sx/2,-sx/2,-sx/2][q%4],cy=[sy/2,-sy/2,-sy/2,sy/2][q%4];const th=[0,-Math.PI/2,Math.PI,Math.PI/2][q%4]+ (ang%(Math.PI/2)) * -1 + Math.PI/2*0;x=cx+Math.cos(th)*rr;y=cy+Math.sin(th)*rr}
+      x+=(R()-.5)*.04;y+=(R()-.5)*.04}
+    else if(u<.9){// app icons 4x5
+      const c=R()*4|0,r=R()*5|0,cs=.38;x=-.75+c*.5+(R()-.5)*cs;y=1.45-r*.62+(R()-.5)*cs}
+    else if(u<.96){// dock
+      x=(R()-.5)*1.8;y=-1.85+(R()-.5)*.28}
+    else{// status bar + notch
+      x=(R()-.5)*1.9;y=2.05+(R()-.5)*.06}
+    a.set([x,y,z],i*3)}return a}
+function grid(){const a=new Float32Array(N*3),cols=Math.ceil(Math.sqrt(N*1.8)),rows=Math.ceil(N/cols),ang=1.15;
+  for(let i=0;i<N;i++){const px=((i%cols)/cols-.5)*15,pz=((i/cols|0)/rows-.5)*9;a.set([px,-.6-pz*Math.sin(ang),pz*Math.cos(ang)],i*3)}return a}
+function sphere(){const a=new Float32Array(N*3),g=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=g*i,rad=3+(R()<.08?R()*.6:0);a.set([Math.cos(th)*r*rad,y*rad,Math.sin(th)*r*rad],i*3)}return a}
+function shield(){const a=new Float32Array(N*3);let i=0;
+  const inside=(x,y)=>{if(y>1||y<-1.35)return false;let w=y>=-.15?1-.08*Math.max(0,y-.85)*8:1-Math.pow((-.15-y)/1.2,1.6);if(Math.abs(x)>w)return false;
+    if(Math.hypot(x,y-.32)<.24)return false;if(Math.abs(x)<.09&&y<.32&&y>-.35)return false;return true};
+  while(i<N){const x=(R()-.5)*2.1,y=R()*2.4-1.38;if(inside(x,y)){const edge=!inside(x+.06,y)||!inside(x-.06,y)||!inside(x,y+.06)||!inside(x,y-.06);if(edge||R()<.55){a.set([x*2.7,y*2.7+.3,(R()-.5)*(edge?.05:.3)],i*3);i++}}}return a}
+function portal(){const a=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const th=R()*TAU;let r,z;
+    if(R()<.78){r=3.3+(R()+R()+R()-1.5)*.18;z=(R()-.5)*.25}else{r=Math.sqrt(R())*3;z=-R()*6}
+    a.set([Math.cos(th)*r,Math.sin(th)*r,z],i*3)}return a}
+function galaxy(){const a=new Float32Array(N*3),arms=3,tilt=.55;
+  for(let i=0;i<N;i++){const r=Math.pow(R(),.55)*6.2,arm=(i%arms)/arms*TAU,th=arm+r*.9+(R()-.5)*(.9-r*.06);
+    const sp=(R()-.5)*(.6-r*.06);let x=Math.cos(th)*r+sp,z=Math.sin(th)*r+sp,y=(R()-.5)*.35*(1-r/7);
+    a.set([x,y*Math.cos(tilt)-z*Math.sin(tilt),y*Math.sin(tilt)+z*Math.cos(tilt)],i*3)}return a}
+
+function word(){const a=new Float32Array(N*3),cv=document.createElement("canvas"),W=1200,H=260;cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";c.font="900 210px 'Arial Black','Helvetica Neue',Impact,sans-serif";c.fillText("HARDIK",W/2,H/2+8);
+  const d=c.getImageData(0,0,W,H).data,px=[];for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>128)px.push(x,y);
+  const n=px.length/2,sc=12/W;for(let i=0;i<N;i++){const k=(R()*n|0)*2;a.set([(px[k]-W/2)*sc+(R()-.5)*.03,-(px[k+1]-H/2)*sc+(R()-.5)*.03,(R()-.5)*.35],i*3)}return a}
+const geo=new THREE.BufferGeometry();
+const shapes=[phone(),grid(),sphere(),shield(),portal(),galaxy(),word()];
+geo.setAttribute("position",new THREE.BufferAttribute(shapes[0].slice(),3));
+shapes.forEach((s,k)=>geo.setAttribute("aP"+k,new THREE.BufferAttribute(s,3)));
+const rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=R();
+geo.setAttribute("aRnd",new THREE.BufferAttribute(rnd,1));
+
+const mat=new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  uniforms:{uDim:{value:1},uT:{value:0},uTime:{value:0},uScale:{value:1},uSize:{value:.075},uScan:{value:-8},uMouse:{value:new THREE.Vector3(99,99,0)},uClickP:{value:new THREE.Vector3()},uClickT:{value:-99}},
+  vertexShader:`
+uniform float uT,uTime,uScale,uSize,uScan,uClickT,uDim;uniform vec3 uMouse,uClickP;
+attribute vec3 aP0,aP1,aP2,aP3,aP4,aP5,aP6;attribute float aRnd;
+varying vec3 vC;varying float vA;
+vec3 P(int i){if(i==0)return aP0;if(i==1)return aP1;if(i==2)return aP2;if(i==3)return aP3;if(i==4)return aP4;if(i==5)return aP5;return aP6;}
+vec3 C(int i,vec3 p){
+ if(i==0)return mix(vec3(.75,.88,1.),vec3(.18,.95,.65),step(.93,aRnd));
+ if(i==1)return mix(vec3(.25,.29,.36),vec3(.18,.95,.65),step(p.x,uScan));
+ if(i==2)return mix(vec3(.18,.92,.65),vec3(.3,.65,1.),step(.7,aRnd));
+ if(i==3)return mix(vec3(.18,.95,.65),vec3(.95,1.,.97),step(.82,aRnd));
+ if(i==4)return mix(vec3(1.,.42,.24),vec3(1.,.78,.35),aRnd);
+ if(i==5)return mix(mix(vec3(1.,.42,.24),vec3(1.,.8,.45),aRnd),vec3(.75,.4,1.),step(.86,aRnd));
+ return mix(vec3(.18,.95,.65),vec3(1.,.42,.24),smoothstep(-4.5,4.5,p.x))*(1.+.4*step(.9,aRnd));}
+void main(){
+ float t=clamp(uT,0.,6.);int s=int(min(floor(t),5.));float f=t-float(s);
+ float k=smoothstep(0.,1.,clamp(f*1.7-aRnd*.7,0.,1.));
+ vec3 a=P(s),b=P(s+1);vec3 pos=mix(a,b,k);
+ vec3 dir=normalize(vec3(aRnd-.5,fract(aRnd*7.31)-.5,fract(aRnd*13.7)-.5)+1e-4);
+ pos+=dir*sin(k*3.14159)*1.6;
+ pos+=vec3(sin(uTime*.7+aRnd*40.),cos(uTime*.6+aRnd*30.),sin(uTime*.5+aRnd*20.))*.025;
+ float g=s==0?k:(s==1?1.-k:0.);pos.y+=sin(pos.x*.8+uTime*1.3)*.14*g;
+ float sp=s==1?k:(s==2?1.-k:0.);float an=uTime*.12*sp;pos.xz=mat2(cos(an),-sin(an),sin(an),cos(an))*pos.xz;
+ float gx=s==4?k:(s==5?1.-k:0.);float an2=uTime*.05*gx;pos.xz=mat2(cos(an2),-sin(an2),sin(an2),cos(an2))*pos.xz;
+ vec2 dm=pos.xy-uMouse.xy;float dl=length(dm);float fo=smoothstep(1.7,0.,dl);
+ pos.xy+=dm/(dl+1e-3)*fo*1.1;pos.z+=fo*.9;
+ float age=uTime-uClickT;vec2 dc=pos.xy-uClickP.xy;float dcl=length(dc);float wv=exp(-pow((dcl-age*7.)*1.6,2.))*exp(-age*1.2)*step(0.,age);
+ pos.xy+=dc/(dcl+1e-3)*wv*1.2;pos.z+=wv*1.5;
+ vC=mix(C(s,a),C(s+1,b),k)*(1.+fo*1.6+wv*2.5);vA=(.5+.5*sin(uTime*2.+aRnd*60.))*uDim;
+ vec4 mv=modelViewMatrix*vec4(pos,1.);
+ gl_PointSize=uSize*uScale/-mv.z*(.65+aRnd*.7)*(1.+sin(k*3.14159)*.6);
+ gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`
+varying vec3 vC;varying float vA;
+float sd(vec2 p,vec2 b,float r){vec2 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+void main(){vec2 p=gl_PointCoord-.5;p.x*=1.7;
+ float d=sd(p,vec2(.2,.34),.1);if(d>0.)discard;
+ float scr=step(sd(p-vec2(0.,.02),vec2(.15,.27),.04),0.);
+ gl_FragColor=vec4(vC*(scr>0.?1.2:.5),(.35+.55*vA)*smoothstep(0.,-.04,d));}`
+});
+const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;
+const group=new THREE.Group();group.add(pts);scene.add(group);
+
+/* starfield */
+const sg=new THREE.BufferGeometry(),sp=new Float32Array(1500*3);
+for(let i=0;i<1500;i++)sp.set([(R()-.5)*60,(R()-.5)*40,-10-R()*30],i*3);
+sg.setAttribute("position",new THREE.BufferAttribute(sp,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0x8899aa,size:.05,transparent:true,opacity:.6,depthWrite:false}));
+scene.add(stars);
+
+const isM=()=>innerWidth<860;
+const L={d:{off:[2.9,0,3.3,-3.3,0,0,0],offy:[0,0,0,0,0,0,1.6],sc:[1,.95,.8,.85,1.05,1,1]},m:{off:[0,0,0,0,0,0,0],offy:[-2.2,0,0,0,0,0,2.6],sc:[.8,.6,.85,.85,.8,.7,.55]}};
+const lerpArr=(A,t)=>{const i=Math.min(A.length-2,Math.floor(t)),f=t-i,e=f*f*(3-2*f);return A[i]+(A[i+1]-A[i])*e};
+
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<860?14:10;cam.updateProjectionMatrix();
+  mat.uniforms.uScale.value=h*renderer.getPixelRatio()/(2*Math.tan(cam.fov*Math.PI/360))}
+resize();addEventListener("resize",resize);
+
+const mouse={x:0,y:0,tx:0,ty:0,nx:9,ny:9,active:false};
+addEventListener("pointermove",e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5;mouse.nx=e.clientX/innerWidth*2-1;mouse.ny=-(e.clientY/innerHeight)*2+1;mouse.active=true});
+document.addEventListener("pointerleave",()=>mouse.active=false);
+const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3(),mTarget=new THREE.Vector3(99,99,0);
+function toLocal(nx,ny,out){ray.setFromCamera({x:nx,y:ny},cam);if(ray.ray.intersectPlane(plane,hit)){group.updateMatrixWorld();out.copy(group.worldToLocal(hit.clone()));return true}return false}
+addEventListener("pointerdown",e=>{if(e.target.closest("a,button,input,#term"))return;const v=new THREE.Vector3();if(toLocal(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1,v)){mat.uniforms.uClickP.value.copy(v);mat.uniforms.uClickT.value=time;window.SND&&SND.boom()}});
+
+let cur=0,last=performance.now(),time=0;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
+  const tgt=sceneTarget();cur+=(tgt-cur)*Math.min(1,dt*3.2);if(Math.abs(tgt-cur)<.0005)cur=tgt;
+  hud(cur);
+  const u=mat.uniforms;u.uT.value=cur;u.uTime.value=time;u.uScan.value=-8+((time*2.2)%18);
+  mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;
+  if(mouse.active&&toLocal(mouse.nx,mouse.ny,hit)){mTarget.copy(hit)}else mTarget.set(99,99,0);
+  u.uMouse.value.lerp(mTarget,mTarget.x>50?1:.25);
+  const lay=isM()?L.m:L.d;group.position.x=lerpArr(lay.off,cur);group.position.y=lerpArr(lay.offy,cur);
+  const sc=lerpArr(lay.sc,cur);
+  const dimT=isM()?lerpArr([1,.35,.35,.35,.4,.35,1],cur):lerpArr([1,.75,1,1,.55,.5,1],cur);u.uDim.value+=(dimT-u.uDim.value)*.1;group.scale.setScalar(sc);
+  group.rotation.y=Math.sin(time*.3)*.22+mouse.x*.5;group.rotation.x=mouse.y*.3+Math.sin(time*.23)*.05;
+  stars.rotation.z=time*.01;stars.position.x=-mouse.x*1.5;stars.position.y=mouse.y*1.5;
+  renderer.render(scene,cam);
+  if(!reduce||Math.abs(tgt-cur)>.001)requestAnimationFrame(frame);else setTimeout(()=>requestAnimationFrame(frame),200);
+}
+requestAnimationFrame(frame);
+window.__hd={go:(t)=>{cur=t}};
+</script>
 </body>
 </html>
