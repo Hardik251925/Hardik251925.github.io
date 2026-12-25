@@ -140,6 +140,7 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
 .cur.hov .ring{width:78px;height:78px;margin:-39px 0 0 -39px;background:#fff}
 .cur.down .ring{width:24px;height:24px;margin:-12px 0 0 -12px}
 .tilt{transform-style:preserve-3d;will-change:transform}
+@media (pointer:coarse){.hint{display:none!important}}
 .hint{display:inline-flex;gap:8px;align-items:center;margin-top:22px;color:var(--muted)}
 .hint b{color:var(--ent);font-weight:400}
 #snd{pointer-events:auto;cursor:pointer;background:var(--glass);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 14px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;backdrop-filter:blur(10px)}
@@ -177,7 +178,13 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
   .sec,.sec.right{justify-content:center;padding:110px 18px;min-height:115vh}
   .sec.tall{min-height:140vh}
   .rail,.hud.bl{display:none}
-  .hud.tr a.hide-m{display:none}
+  .hud.tr .hide-m{display:none}
+  .hud.tl,.hud.tr{top:14px}
+  .hud.tl{left:16px} .hud.tr{right:16px}
+  .topfade{display:block!important}
+  .games{grid-template-columns:repeat(2,1fr);gap:10px}
+  .game .b{padding:10px} .game strong{font-size:.82rem} .game span{font-size:.7rem}
+  #termBtn{bottom:16px;right:16px}
   .grid2,.nums{grid-template-columns:1fr}
   .glass{padding:22px;background:rgba(8,11,17,.86)}
   .vlabel{display:none}
@@ -205,6 +212,7 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
 <div class="cur" id="cur"><div class="ring" id="curR"></div><div class="pt"></div></div>
 <div class="vignette"></div><div class="grain"></div>
 
+<div class="topfade" style="display:none;position:fixed;top:0;left:0;right:0;height:72px;z-index:19;pointer-events:none;background:linear-gradient(rgba(4,6,10,.95),rgba(4,6,10,.75) 60%,transparent)"></div>
 <div class="hud tl"><a href="#s0">hardik<span>.</span>mdm<b>/</b>xr</a></div>
 <div class="hud tr">
   <button id="snd" class="hide-m" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span>SOUND</button>
