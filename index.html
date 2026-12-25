@@ -629,7 +629,7 @@ function frame(now){
   const lay=isM()?L.m:L.d;const halfW=Math.tan(cam.fov*Math.PI/360)*cam.position.z*cam.aspect,fit=Math.min(1,halfW/6.2);
   group.position.x=lerpArr(lay.off,cur)*(isM()?1:Math.min(1.25,halfW*.62/2.9));group.position.y=lerpArr(lay.offy,cur);
   const sc=lerpArr(lay.sc,cur)*(isM()?1:(cur<3.6?fit:Math.max(fit,.8)));
-  const dimT=isM()?lerpArr([1,.35,.35,.35,.4,.35,1],cur):lerpArr([1,.75,1,1,.55,.5,1],cur);u.uDim.value+=(dimT-u.uDim.value)*.1;group.scale.setScalar(sc);
+  const dimT=isM()?lerpArr([.3,.3,.3,.3,.35,.3,1],cur):lerpArr([1,.75,1,1,.55,.5,1],cur);u.uDim.value+=(dimT-u.uDim.value)*.1;group.scale.setScalar(sc);
   group.rotation.y=Math.sin(time*.3)*.22+mouse.x*.5;group.rotation.x=mouse.y*.3+Math.sin(time*.23)*.05;
   stars.rotation.z=time*.01;stars.position.x=-mouse.x*1.5;stars.position.y=mouse.y*1.5;
   renderer.render(scene,cam);
