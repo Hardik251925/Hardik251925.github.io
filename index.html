@@ -324,6 +324,7 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
     <div class="glass rv d1">
       <h3>Bank-scale Android MDM rollout, under regulator constraints</h3>
       <p class="card" style="color:#b5bdca;font-size:.93rem">Zapper 360, our MDM / UEM platform, for a major Indian bank. The regulator ruled out Google accounts on devices, so the standard Android Enterprise playbook was off the table. I lead the architecture and the rollout.</p>
+      <div class="btns" style="margin:4px 0 14px"><button class="btn solid" onclick="window.H1&&H1.play('mdm')" style="cursor:pointer;font-family:inherit">▶ Watch the Android Enterprise reel</button></div>
       <div class="nums"><div><b>40K</b><span>target devices · 14K+ on custom DPC</span></div><div><b>1,600+</b><span>AMAPI kiosk &amp; BYOD in production</span></div><div><b>30 sec</b><span>fleet-wide WebView fix, zero site visits</span></div></div>
       <ul class="pts">
         <li>Custom Device Policy Controller with QR-based Device Owner provisioning, plus AMAPI SDK as a parallel path</li>
@@ -529,7 +530,7 @@ BG.set(false);
   const bot=document.getElementById("bot"),bub=document.getElementById("bubble"),txt=document.getElementById("bubTxt"),acts=document.getElementById("bubActs");
   const holo=document.getElementById("holo"),hv=document.getElementById("holoVid"),back=document.getElementById("holoBack"),beam=document.getElementById("beam"),ht=document.getElementById("holoTitle");
   const VIDS={v2r:{src:"assets/video/v2r.mp4",title:"▶ Vision2Reality · live app"},mdm:{src:"assets/video/mdm-reel.mp4",title:"▶ Zapper 360 · MDM reel"}};
-  const have={v2r:true,mdm:false};
+  const have={v2r:true,mdm:true};
   fetch(VIDS.mdm.src,{method:"HEAD"}).then(r=>{have.mdm=r.ok}).catch(()=>{});
   let typing=null,hidden=false;const seen=new Set();
   // ---- voice (Web Speech API; needs one user click to start, as browsers require) ----
