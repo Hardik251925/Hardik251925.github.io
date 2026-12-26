@@ -157,13 +157,13 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
 .strip img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .lab{display:grid;grid-template-columns:1.2fr 1fr;gap:0;padding:0;overflow:hidden}
-.lab img{width:100%;height:100%;object-fit:cover;display:block;min-height:260px}
+.lab img{width:100%;height:100%;object-fit:cover;object-position:22% 30%;display:block;min-height:260px}
 .lab .t{padding:28px}
 .mini{display:grid;gap:12px;margin-top:6px}
 .mini div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:.9rem}
 .mini div:last-child{border:0}
 .mini b{font-weight:600}.mini span{color:var(--muted);font-family:var(--mono);font-size:.72rem;white-space:nowrap}
-@media (max-width:860px){.lab{grid-template-columns:1fr}.media{margin:-22px -22px 16px}.strip{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.lab{grid-template-columns:1fr;display:block}.lab img{height:auto!important;min-height:0!important;aspect-ratio:4/3;object-fit:cover;object-position:22% 30%}.media{margin:-22px -22px 16px}.strip{grid-template-columns:repeat(2,1fr)}}
 .phone-row{display:grid;grid-template-columns:1fr 220px;gap:26px;align-items:center}
 .phone{position:relative;width:220px;aspect-ratio:540/1120;border-radius:30px;padding:8px;background:linear-gradient(145deg,#2a2f3a,#0b0e14);box-shadow:0 30px 80px -20px rgba(255,107,61,.45),0 0 0 1px rgba(255,255,255,.08) inset;justify-self:center}
 .phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:23px;display:block;background:#0b1a6b}
@@ -211,7 +211,7 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
 #holoBack{position:fixed;inset:0;z-index:67;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s}
 #holoBack.on{opacity:1;pointer-events:auto}
 #termBtn{right:140px!important}
-@media (max-width:860px){#bot{width:70px;height:90px;right:12px;bottom:62px}#bubble{right:14px;bottom:160px;width:calc(100vw - 28px);border-radius:16px}#termBtn{right:96px!important}#holo video{max-width:86vw;max-height:66vh}}
+@media (max-width:860px){#bot{width:70px;height:90px;right:12px;bottom:62px}#bubble{right:90px;left:10px!important;bottom:64px;width:auto;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:.8rem}#bubble .who{font-size:.56rem;margin-bottom:4px}#bubble .acts{margin-top:8px;gap:5px}#bubble .acts button,#bubble .acts a{padding:6px 8px;font-size:.62rem}#termBtn{right:96px!important}#holo video{max-width:86vw;max-height:66vh}}
 @media (prefers-reduced-motion:reduce){#bot svg{animation:none}}
 /* terminal */
 #term{position:fixed;z-index:60;right:26px;bottom:70px;width:min(520px,calc(100vw - 32px));height:340px;background:rgba(2,4,7,.92);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(16px);display:none;flex-direction:column;overflow:hidden;font-family:var(--mono);font-size:.8rem;box-shadow:0 30px 80px -20px #000}
@@ -397,7 +397,7 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
         <h3>AI video → 360° VR pipeline</h3><p style="color:#b5bdca;font-size:.92rem">Python and FFmpeg tooling that turns AI-generated panoramas into equirectangular VR video: fixes pole pinch and seams, injects spherical metadata for headset playback.</p>
         <div class="chips"><span>Unity · C#</span><span>Meta Quest / OpenXR</span><span>Photon Fusion</span><span>WebGL</span><span>360° video</span><span>Python</span><span>FFmpeg</span><span>Three.js</span></div></div>
       <div class="glass lab rv d2" style="grid-column:1/-1">
-        <img src="hero-image.png" alt="VR testing session in the lab" onerror="this.remove()">
+        <img src="hero-image.png" alt="Hardik (wearing the VR headset) testing a build in the lab" onerror="this.remove()">
         <div class="t"><div class="tagrow"><span class="tag a" style="color:var(--xr)">VR since 2016</span></div>
           <h3>Before the metaverse: enterprise VR</h3>
           <div class="mini">
@@ -561,6 +561,7 @@ BG.set(false);
   function say(t,buttons=[],wave=false){
     if(hidden)return;clearInterval(typing);txt.textContent="";acts.innerHTML="";bub.classList.add("show");lastLine=t;speak(t);
     if(wave){bot.classList.remove("wave");void bot.offsetWidth;bot.classList.add("wave")}
+    clearTimeout(window.__bubT);if(innerWidth<860)window.__bubT=setTimeout(()=>{if(!holo.classList.contains("on"))bub.classList.remove("show")},buttons.length?14000:8000);
     let i=0;typing=setInterval(()=>{txt.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(typing);
       buttons.forEach(([label,fn,pri])=>{const b=document.createElement(typeof fn==="string"?"a":"button");b.textContent=label;if(pri)b.className="pri";
         if(typeof fn==="string"){b.href=fn;if(fn.endsWith(".pdf"))b.setAttribute("download","Hardik-Dhameliya-Resume.pdf")}else b.onclick=e=>{e.stopPropagation();fn()};acts.appendChild(b)})}},18);
@@ -582,7 +583,7 @@ BG.set(false);
   // eyes follow cursor
   const eyes=bot.querySelector(".eyes");addEventListener("pointermove",e=>{const r=bot.getBoundingClientRect();const dx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/400)),dy=Math.max(-1,Math.min(1,(e.clientY-(r.top+30))/400));eyes.style.transform=`translate(${dx*4}px,${dy*3}px)`});
   // arrival
-  const start=()=>{bot.classList.add("in");setTimeout(()=>say("Hi! I'm H-1, Hardik's guide bot. Scroll and I'll show you around, or jump straight to a demo.",(voiceOn||!synth)?menu():[["🔊 Talk to me",()=>{setVoice(true);say("Great, now you can hear me. I'm H-1. I'll walk you through Hardik's work: enterprise device management first, then virtual reality and games. Just scroll.",menu(),true)},true],...menu()],true),1100)};
+  const start=()=>{bot.classList.add("in");setTimeout(()=>say("Hi! I'm H-1, Hardik's guide bot. Scroll and I'll show you around, or jump straight to a demo.",(voiceOn||!synth)?menu().slice(0,innerWidth<860?2:9):[["🔊 Talk to me",()=>{setVoice(true);say("Great, now you can hear me. I'm H-1. I'll walk you through Hardik's work: enterprise device management first, then virtual reality and games. Just scroll.",menu(),true)},true],...menu().slice(0,innerWidth<860?1:9)],true),1100)};
   const boot=document.getElementById("boot");
   if(boot.classList.contains("done"))setTimeout(start,1200);else new MutationObserver((m,o)=>{if(boot.classList.contains("done")){o.disconnect();setTimeout(start,900)}}).observe(boot,{attributes:true});
   // section cues
