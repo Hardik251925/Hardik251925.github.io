@@ -237,7 +237,7 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
     <p class="mono rv">Senior Software Engineer · Indore, India</p>
     <h1 class="rv d1" style="margin-top:18px">Hardik<br><span class="o">Dhameliya</span></h1>
     <p class="role rv d2"><span class="e">Enterprise Mobility Architect</span> × <span class="x">Unity XR Lead</span></p>
-    <p class="lead rv d3">I've led a 40,000-device Android rollout for a bank, and shipped 12+ games with 500K+ downloads plus a metaverse for a Japan-based platform. That phone is made of 14,000 points. Scroll, and watch it become a fleet.</p>
+    <p class="lead rv d3">I lead Android &amp; Windows device management for a 40,000-device bank rollout, and shipped 12+ games with 500K+ downloads plus a metaverse for a Japan-based platform. That phone is made of 14,000 points. Scroll, and watch it become a fleet.</p>
     <div class="btns rv d3">
       <a class="btn solid" href="#contact">Start a conversation</a>
       <a class="btn" href="resume.pdf" download="Hardik-Dhameliya-Resume.pdf">⬇ Download resume</a>
@@ -255,13 +255,14 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
     <h2 class="rv scr">One policy.<br><em>14,000+</em> devices.</h2>
     <div class="glass rv d1">
       <h3>Bank-scale Android MDM rollout, under regulator constraints</h3>
-      <p class="card" style="color:#b5bdca;font-size:.93rem">The regulator ruled out Google accounts on devices, so the standard Android Enterprise playbook was off the table. I led the architecture and the rollout.</p>
-      <div class="nums"><div><b>40K</b><span>target devices</span></div><div><b>14K+</b><span>enrolled on custom DPC</span></div><div><b>50K</b><span>AMAPI quota secured</span></div></div>
+      <p class="card" style="color:#b5bdca;font-size:.93rem">Zapper 360, our MDM / UEM platform, for a major Indian bank. The regulator ruled out Google accounts on devices, so the standard Android Enterprise playbook was off the table. I lead the architecture and the rollout.</p>
+      <div class="nums"><div><b>40K</b><span>target devices · 14K+ on custom DPC</span></div><div><b>1,600+</b><span>AMAPI kiosk &amp; BYOD in production</span></div><div><b>30 sec</b><span>fleet-wide WebView fix, zero site visits</span></div></div>
       <ul class="pts">
         <li>Custom Device Policy Controller with QR-based Device Owner provisioning, plus AMAPI SDK as a parallel path</li>
         <li>Traced Play Protect and Play Integrity behaviour across custom-DPC and AMAPI flows to isolate a banking-app failure</li>
-        <li>BYOD track: AMAPI work profile via QR, private apps on managed Google Play, work-profile-only email</li>
-        <li>Technical escalation with Google's Android Enterprise team; client-ready APK integrity reports</li>
+        <li>AMAPI policies for kiosk tablets and BYOD work profiles: lock task, allow/block lists, location &amp; USB controls, compliance rules</li>
+        <li>Field incidents fixed in hours with no device visits: kiosk USB prompts, GPS for biometric apps, minimum WebView enforced fleet-wide</li>
+        <li>Entra ID certificate-based auth in the work profile, MFA at registration; change control with backup, diff and rollback — zero unplanned downtime</li>
       </ul>
     </div>
   </div>
@@ -270,15 +271,19 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
 <!-- 2 · EVERY PLATFORM -->
 <section class="sec tall" id="s2" data-s="2" data-name="EVERY PLATFORM">
   <div class="col">
-    <p class="kicker mono rv">02 · Architecture & pre-sales</p>
-    <h2 class="rv scr">Every OS.<br><em>Every screen.</em></h2>
+    <p class="kicker mono rv">02 · Windows · platform · pre-sales</p>
+    <h2 class="rv scr">Android. Windows.<br><em>Every screen.</em></h2>
     <div class="stack">
-      <div class="glass rv d1"><div class="tagrow"><span class="tag a">Architect</span><span class="tag">Android · iOS · Windows · macOS</span></div>
+      <div class="glass rv d1"><div class="tagrow"><span class="tag a">Built · Production</span><span class="tag">C# · .NET 8 · Windows</span></div>
+        <h3>Windows endpoint agent with DLP</h3><p style="color:#b5bdca;font-size:.92rem">A WPF launcher and a SYSTEM service agent for bank PCs. Work data unlocks only while signed in: sign-out locks the folder with NTFS ACLs and files stay AES-encrypted. Screen-capture shield, clipboard and Outlook attachment guards, remote lock and wipe, self-update, silent MSI install.</p></div>
+      <div class="glass rv d1"><div class="tagrow"><span class="tag a">Platform</span><span class="tag">Spring Boot · Angular · Apple MDM</span></div>
+        <h3>The platform behind the agents</h3><p style="color:#b5bdca;font-size:.92rem">Spring Boot microservices and an Angular admin portal (policies, QR enrollment, device reports), OOM and hang fixes, iOS / macOS management with NanoMDM and a Swift agent, and an inode-exhaustion outage root-caused and automated away.</p></div>
+      <div class="glass rv d2"><div class="tagrow"><span class="tag a">Architect</span><span class="tag">Android · iOS · Windows · macOS</span></div>
         <h3>24-scenario MDM compliance matrix</h3><p style="color:#b5bdca;font-size:.92rem">Defined and validated a cross-platform proof of concept so enterprise buyers could compare policy coverage side by side before committing.</p></div>
       <div class="glass rv d2"><div class="tagrow"><span class="tag a">Consulting</span><span class="tag">65" panels · Android TV</span></div>
         <h3>MDM for interactive flat panels</h3><p style="color:#b5bdca;font-size:.92rem">Assessed manageability of large-format Android displays, with Google EDLA certification and Play availability as the deciding factors.</p></div>
       <div class="glass rv d3"><h3 style="font-size:.95rem">Enterprise toolkit</h3>
-        <div class="chips" style="margin-top:6px"><span>Custom DPC</span><span>Android Management API</span><span>Device Owner / Profile Owner</span><span>Managed Google Play</span><span>Work Profile</span><span>Play Integrity</span><span>Kiosk & launchers</span><span>Windows MDM</span><span>iOS / macOS MDM</span></div></div>
+        <div class="chips" style="margin-top:6px"><span>Custom DPC</span><span>Android Management API</span><span>Device Owner / Work Profile</span><span>Kiosk / lock task</span><span>Play Integrity</span><span>C# · .NET 8 · WPF</span><span>NTFS ACL · AES</span><span>DLP</span><span>WiX MSI</span><span>Spring Boot</span><span>Angular</span><span>PostgreSQL</span><span>Entra ID · CBA</span><span>Apple MDM</span></div></div>
     </div>
   </div>
 </section>
@@ -399,10 +404,10 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
   const C={
     help:()=>"commands: <span class='c'>whoami</span> · <span class='c'>fleet</span> · <span class='x'>xr</span> · <span class='x'>games</span> · <span class='c'>stack</span> · <span class='c'>resume</span> · <span class='c'>hire</span> · clear · exit",
     whoami:()=>"Hardik Dhameliya — Senior Software Developer Engineer, Indore.\nTwo tracks, both led: Enterprise Mobility (Android MDM) and Unity XR.",
-    fleet:()=>{go("s1");return "custom DPC · QR Device Owner · AMAPI · BYOD work profile\n40K target · 14K+ enrolled · 50K AMAPI quota"},
+    fleet:()=>{go("s1");return "Android: custom DPC · AMAPI · kiosk · BYOD — 40K target, 14K+ enrolled, 1,600+ on AMAPI\nWindows: .NET 8 agent · NTFS ACL + AES · DLP · remote wipe\nPlatform: Spring Boot · Angular · Entra ID · Apple MDM"},
     xr:()=>{go("s4");return "XANA metaverse (5 platforms, 100+ CCU) · Meta Quest 3S app · UNB Virtual Museum · VR Office · AI→360° pipeline"},
     games:()=>{go("s5");return "12+ published titles · 500K+ downloads · 100+ CCU multiplayer · stable 60 FPS"},
-    stack:()=>"android · kotlin/java · AMAPI · AOSP/LineageOS · unity · c# · webgl · openxr · python · ffmpeg · three.js",
+    stack:()=>"android · kotlin/java · AMAPI · c#/.net 8 · spring boot · angular · AOSP/LineageOS · unity · c# · webgl · openxr · python · ffmpeg · three.js",
     hire:()=>{setTimeout(()=>location.href="mailto:hardik.dhameliya4@gmail.com?subject=Let's%20work%20together",600);return "<span class='c'>opening mail client…</span> good choice."},
     sudo:()=>"<span class='x'>permission granted.</span> Hardik is already root here. try: hire",
     resume:()=>{const a=document.createElement("a");a.href="resume.pdf";a.download="Hardik-Dhameliya-Resume.pdf";a.click();return "<span class='c'>downloading resume.pdf…</span>"},
