@@ -164,6 +164,12 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
 .mini div:last-child{border:0}
 .mini b{font-weight:600}.mini span{color:var(--muted);font-family:var(--mono);font-size:.72rem;white-space:nowrap}
 @media (max-width:860px){.lab{grid-template-columns:1fr}.media{margin:-22px -22px 16px}.strip{grid-template-columns:repeat(2,1fr)}}
+.phone-row{display:grid;grid-template-columns:1fr 220px;gap:26px;align-items:center}
+.phone{position:relative;width:220px;aspect-ratio:540/1120;border-radius:30px;padding:8px;background:linear-gradient(145deg,#2a2f3a,#0b0e14);box-shadow:0 30px 80px -20px rgba(255,107,61,.45),0 0 0 1px rgba(255,255,255,.08) inset;justify-self:center}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:23px;display:block;background:#0b1a6b}
+.phone::before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:54px;height:6px;border-radius:6px;background:#05070b;z-index:2}
+.phone .cap{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+@media (max-width:860px){.phone-row{grid-template-columns:1fr}.phone{width:200px;margin:10px auto 30px}}
 /* terminal */
 #term{position:fixed;z-index:60;right:26px;bottom:70px;width:min(520px,calc(100vw - 32px));height:340px;background:rgba(2,4,7,.92);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(16px);display:none;flex-direction:column;overflow:hidden;font-family:var(--mono);font-size:.8rem;box-shadow:0 30px 80px -20px #000}
 #term.open{display:flex}
@@ -318,10 +324,10 @@ footer{position:relative;z-index:5;padding:30px 7vw 90px;display:flex;justify-co
         <div class="nums" style="margin:16px 0 4px"><div><b style="color:var(--xr)">100+</b><span>concurrent players · Photon Fusion</span></div><div><b style="color:var(--xr)">5</b><span>platforms from one codebase</span></div><div><b style="color:var(--xr)">40%</b><span>performance gain via profiling</span></div></div>
         <div class="links"><a style="color:var(--xr)" href="https://xana.net/x-summit" target="_blank" rel="noopener">X-Summit ↗</a><a style="color:var(--xr)" href="https://xana.net/PMY" target="_blank" rel="noopener">PMY world ↗</a><a style="color:var(--xr)" href="https://play.google.com/store/apps/details?id=com.nbi.xana" target="_blank" rel="noopener">XANA on Play ↗</a></div></div>
       <div class="glass rv d1" style="grid-column:1/-1"><div class="tagrow"><span class="tag a" style="color:var(--xr)">Built · Android · iOS · Meta Quest</span><span class="tag">AI × VR</span></div>
-        <h3>Vision2Reality: type a prompt, step inside it</h3>
+        <div class="phone-row"><div><h3>Vision2Reality: type a prompt, step inside it</h3>
         <p style="color:#b5bdca;font-size:.93rem">Write a prompt on your phone and an AI-generated immersive scene (video, skybox and music) plays live on a Meta Quest headset. I built the Unity 6 + OpenXR VR client and the Kotlin / Jetpack Compose Android app, worked on the SwiftUI iOS app, and wired real-time phone-to-headset sync over AWS IoT Core (MQTT) with device-ID pairing.</p>
         <ul class="pts" style="margin-top:12px"><li>Foreground service for long AI generations; loaders that retry through bad networks instead of showing broker errors</li><li>Gemini / Veo / Lyria errors mapped to clear user messages, including content-policy cases</li><li>Google Play release end to end: App Signing, AAB, Data safety, FGS declarations, a policy rejection resolved</li></ul>
-        <div class="chips"><span>Unity 6</span><span>OpenXR</span><span>Kotlin</span><span>Jetpack Compose</span><span>SwiftUI</span><span>AWS IoT · MQTT</span><span>Firebase</span></div></div>
+        <div class="chips"><span>Unity 6</span><span>OpenXR</span><span>Kotlin</span><span>Jetpack Compose</span><span>SwiftUI</span><span>AWS IoT · MQTT</span><span>Firebase</span></div></div><div class="phone"><video data-lazy muted loop playsinline preload="none" poster="assets/video/v2r-poster.jpg" src="assets/video/v2r.mp4" aria-label="Vision2Reality app demo"></video><span class="cap">Live app recording</span></div></div></div>
       <div class="glass rv d2"><div class="tagrow"><span class="tag a" style="color:var(--xr)">Lead</span><span class="tag">Wellness VR</span></div>
         <h3>Meditation VR, 5.7K 360° video</h3><p style="color:#b5bdca;font-size:.92rem">Tuned high-resolution 360° playback in Unity so it stays smooth on standalone Quest hardware.</p></div>
       <div class="glass rv d2"><div class="tagrow"><span class="tag a" style="color:var(--xr)">Built</span><span class="tag">AI × VR</span></div>
@@ -451,6 +457,9 @@ window.BG=(()=>{
     Object.entries(L).forEach(([n,l])=>{const v=l.querySelector("video");if(n===want){const p=v.play();p&&p.catch(()=>{})}else v.pause()})}};
 })();
 BG.set(false);
+
+/* ---------- lazy demo videos ---------- */
+(()=>{const vs=document.querySelectorAll("video[data-lazy]");const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==="none"){v.preload="auto";v.load()}const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.25});vs.forEach(v=>io.observe(v))})();
 
 /* ---------- rail ---------- */
 const SECS=[...document.querySelectorAll("section[data-s]")];
